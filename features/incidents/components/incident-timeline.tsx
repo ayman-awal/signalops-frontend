@@ -1,0 +1,89 @@
+import {
+  Bell,
+  CirclePlus,
+  Check,
+  Search,
+  CheckCircle2,
+  MessageSquare,
+  ArrowRightLeft,
+  type LucideIcon,
+} from "lucide-react";
+
+import { cn } from "@/lib/utils";
+import type {
+  TimelineEvent,
+  TimelineEventType,
+} from "@/features/incidents/types/incident";
+
+const eventStyles: Record<
+  TimelineEventType,
+  { icon: LucideIcon; ringClassName: string; iconClassName: string }
+> = {
+  ALERT_RECEIVED: {
+    icon: Bell,
+    ringClassName: "bg-destructive/20 border-destructive",
+    iconClassName: "text-destructive",
+  },
+  INCIDENT_CREATED: {
+    icon: CirclePlus,
+    ringClassName: "bg-destructive/20 border-destructive",
+    iconClassName: "text-destructive",
+  },
+  STATUS_CHANGED: {
+    icon: ArrowRightLeft,
+    ringClassName: "bg-muted border-border",
+    iconClassName: "text-muted-foreground",
+  },
+  ACKNOWLEDGED: {
+    icon: Check,
+    ringClassName: "bg-muted border-border",
+    iconClassName: "text-muted-foreground",
+  },
+  INVESTIGATION_STARTED: {
+    icon: Search,
+    ringClassName: "bg-primary/20 border-primary",
+    iconClassName: "text-primary",
+  },
+  RESOLVED: {
+    icon: CheckCircle2,
+    ringClassName: "bg-emerald-100 border-emerald-600",
+    iconClassName: "text-emerald-600",
+  },
+  COMMENT_ADDED: {
+    icon: MessageSquare,
+    ringClassName: "bg-muted border-border",
+    iconClassName: "text-muted-foreground",
+  },
+};
+
+export function IncidentTimeline({ events }: { events: TimelineEvent[] }) {
+  return (
+    <div className="rounded-lg border border-border bg-card p-6 shadow-sm">
+      <h3 className="mb-6 font-semibold text-foreground">Timeline</h3>
+
+      <div className="relative space-y-8 border-l-2 border-border pl-6">
+        {events.map((event) => {
+          const style = eventStyles[event.type];
+          return (
+            <div key={event.id} className="relative">
+              <div
+                className={cn(
+                  "absolute -left-[31px] top-1 flex size-4 items-center justify-center rounded-full border-2",
+                  style.ringClassName
+                )}
+              >
+                <style.icon className={cn("size-[10px]", style.iconClassName)} />
+              </div>
+              <div className="flex flex-col gap-1">
+                <span className="font-mono text-xs text-muted-foreground">
+                  {event.timestamp}
+                </span>
+                <p className="text-foreground">{event.message}</p>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
