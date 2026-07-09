@@ -3,14 +3,14 @@
 import { Plus } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 
-export function AddServiceButton() {
+export function AddServiceButton({
+  className,
+  ...props
+}: React.ComponentProps<typeof Button>) {
   return (
-    <Button
-      type="button"
-      onClick={() => console.log("Add service clicked")}
-      className="gap-2"
-    >
+    <Button type="button" className={cn("gap-2", className)} {...props}>
       <Plus className="size-[18px]" />
       Add service
     </Button>

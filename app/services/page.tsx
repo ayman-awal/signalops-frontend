@@ -1,6 +1,6 @@
 import { Sidebar } from "@/components/layout/sidebar";
 import { Topbar } from "@/components/layout/topbar";
-import { AddServiceButton } from "@/features/services/components/add-service-button";
+import { AddServiceModal } from "@/features/services/components/add-service-modal";
 import { ServicesTable } from "@/features/services/components/services-table";
 
 export default function ServicesPage() {
@@ -23,7 +23,7 @@ export default function ServicesPage() {
                   SignalOps.
                 </p>
               </div>
-              <AddServiceButton />
+              <AddServiceModal />
             </div>
 
             <ServicesTable />

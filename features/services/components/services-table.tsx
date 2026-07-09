@@ -1,6 +1,8 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { useRouter } from "next/navigation";
+import Link from "next/link";
 import { Server, MoreVertical } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
@@ -107,14 +109,24 @@ export function ServicesTable() {
 }
 
 function ServiceRow({ service }: { service: Service }) {
+  const router = useRouter();
+
   return (
-    <tr className="group transition-colors hover:bg-accent">
+    <tr
+      onClick={() => router.push(`/services/${service.id}`)}
+      className="group cursor-pointer transition-colors hover:bg-accent"
+    >
       <td className="px-4 py-3">
         <div className="flex items-center gap-3">
           <div className="flex size-8 items-center justify-center rounded bg-muted text-muted-foreground">
             <Server className="size-[18px]" />
           </div>
-          <span className="font-semibold text-foreground">{service.name}</span>
+          <Link
+            href={`/services/${service.id}`}
+            className="font-semibold text-foreground hover:text-primary hover:underline"
+          >
+            {service.name}
+          </Link>
         </div>
       </td>
       <td className="px-4 py-3">
@@ -129,31 +141,35 @@ function ServiceRow({ service }: { service: Service }) {
       </td>
       <td className="px-4 py-3 text-muted-foreground">{service.createdAt}</td>
       <td className="px-4 py-3 text-right">
-        <DropdownMenu>
-          <DropdownMenuTrigger
-            className="rounded p-1 text-muted-foreground opacity-0 transition-colors hover:bg-muted focus:opacity-100 group-hover:opacity-100"
-            aria-label={`Actions for ${service.name}`}
-          >
-            <MoreVertical className="size-[18px]" />
-          </DropdownMenuTrigger>
-          <DropdownMenuContent align="end">
-            <DropdownMenuItem
-              onClick={() => console.log("View details", service.id)}
+        <div onClick={(event) => event.stopPropagation()}>
+          <DropdownMenu>
+            <DropdownMenuTrigger
+              className="rounded p-1 text-muted-foreground opacity-0 transition-colors hover:bg-muted focus:opacity-100 group-hover:opacity-100"
+              aria-label={`Actions for ${service.name}`}
             >
-              View details
-            </DropdownMenuItem>
-            <DropdownMenuItem onClick={() => console.log("Edit", service.id)}>
-              Edit
-            </DropdownMenuItem>
-            <DropdownMenuSeparator />
-            <DropdownMenuItem
-              variant="destructive"
-              onClick={() => console.log("Delete", service.id)}
-            >
-              Delete
-            </DropdownMenuItem>
-          </DropdownMenuContent>
-        </DropdownMenu>
+              <MoreVertical className="size-[18px]" />
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end">
+              <DropdownMenuItem
+                onClick={() => router.push(`/services/${service.id}`)}
+              >
+                View details
+              </DropdownMenuItem>
+              <DropdownMenuItem
+                onClick={() => console.log("Edit", service.id)}
+              >
+                Edit
+              </DropdownMenuItem>
+              <DropdownMenuSeparator />
+              <DropdownMenuItem
+                variant="destructive"
+                onClick={() => console.log("Delete", service.id)}
+              >
+                Delete
+              </DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
+        </div>
       </td>
     </tr>
   );
