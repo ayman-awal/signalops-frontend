@@ -1,7 +1,9 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { useMutation } from "@tanstack/react-query";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -10,12 +12,18 @@ import {
   registerSchema,
   type RegisterFormValues,
 } from "@/features/auth/schemas/register-schema";
+import { registerUser } from "@/features/auth/api/auth-api";
+import { setToken } from "@/lib/auth/token";
+
+const DEFAULT_ROLE = "ENGINEER";
 
 export function RegisterForm() {
+  const router = useRouter();
+
   const {
     register,
     handleSubmit,
-    formState: { errors, isSubmitting },
+    formState: { errors },
   } = useForm<RegisterFormValues>({
     resolver: zodResolver(registerSchema),
     defaultValues: {
@@ -26,8 +34,21 @@ export function RegisterForm() {
     },
   });
 
-  const onSubmit = async (values: RegisterFormValues) => {
-    console.log(values);
+  const registerMutation = useMutation({
+    mutationFn: registerUser,
+    onSuccess: (data) => {
+      setToken(data.token);
+      router.push("/dashboard");
+    },
+  });
+
+  const onSubmit = (values: RegisterFormValues) => {
+    registerMutation.mutate({
+      name: values.fullName,
+      email: values.email,
+      password: values.password,
+      role: DEFAULT_ROLE,
+    });
   };
 
   return (
@@ -116,9 +137,19 @@ export function RegisterForm() {
         </div>
       </div>
 
+      {registerMutation.isError && (
+        <p className="text-sm text-destructive" role="alert">
+          Unable to create your account. Please try again.
+        </p>
+      )}
+
       <div className="pt-2">
-        <Button type="submit" disabled={isSubmitting} className="w-full">
-          {isSubmitting ? "Creating account..." : "Create account"}
+        <Button
+          type="submit"
+          disabled={registerMutation.isPending}
+          className="w-full"
+        >
+          {registerMutation.isPending ? "Creating account…" : "Create account"}
         </Button>
       </div>
     </form>

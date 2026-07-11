@@ -1,29 +1,42 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { useMutation } from "@tanstack/react-query";
 import { Mail, Lock, Eye, EyeOff } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { loginSchema, type LoginFormValues } from "@/features/auth/schemas/login-schema";
+import { loginUser } from "@/features/auth/api/auth-api";
+import { setToken } from "@/lib/auth/token";
 
 export function LoginForm() {
+  const router = useRouter();
   const [showPassword, setShowPassword] = useState(false);
 
   const {
     register,
     handleSubmit,
-    formState: { errors, isSubmitting },
+    formState: { errors },
   } = useForm<LoginFormValues>({
     resolver: zodResolver(loginSchema),
     defaultValues: { email: "", password: "" },
   });
 
-  const onSubmit = async (values: LoginFormValues) => {
-    console.log(values);
+  const loginMutation = useMutation({
+    mutationFn: loginUser,
+    onSuccess: (data) => {
+      setToken(data.token);
+      router.push("/dashboard");
+    },
+  });
+
+  const onSubmit = (values: LoginFormValues) => {
+    loginMutation.mutate(values);
   };
 
   return (
@@ -90,8 +103,18 @@ export function LoginForm() {
         )}
       </div>
 
-      <Button type="submit" disabled={isSubmitting} className="w-full">
-        {isSubmitting ? "Signing in..." : "Sign in"}
+      {loginMutation.isError && (
+        <p className="text-sm text-destructive" role="alert">
+          Invalid email or password.
+        </p>
+      )}
+
+      <Button
+        type="submit"
+        disabled={loginMutation.isPending}
+        className="w-full"
+      >
+        {loginMutation.isPending ? "Signing in…" : "Sign in"}
       </Button>
     </form>
   );
