@@ -12,7 +12,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { loginSchema, type LoginFormValues } from "@/features/auth/schemas/login-schema";
 import { loginUser } from "@/features/auth/api/auth-api";
-import { setToken } from "@/lib/auth/token";
+import { setToken, setStoredUser } from "@/lib/auth/token";
 
 export function LoginForm() {
   const router = useRouter();
@@ -31,6 +31,7 @@ export function LoginForm() {
     mutationFn: loginUser,
     onSuccess: (data) => {
       setToken(data.token);
+      setStoredUser(data.user);
       router.push("/dashboard");
     },
   });

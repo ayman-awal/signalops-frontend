@@ -13,7 +13,7 @@ import {
   type RegisterFormValues,
 } from "@/features/auth/schemas/register-schema";
 import { registerUser } from "@/features/auth/api/auth-api";
-import { setToken } from "@/lib/auth/token";
+import { setToken, setStoredUser } from "@/lib/auth/token";
 
 const DEFAULT_ROLE = "ENGINEER";
 
@@ -38,6 +38,7 @@ export function RegisterForm() {
     mutationFn: registerUser,
     onSuccess: (data) => {
       setToken(data.token);
+      setStoredUser(data.user);
       router.push("/dashboard");
     },
   });

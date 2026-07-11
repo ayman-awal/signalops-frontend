@@ -1,6 +1,6 @@
 import { CheckCircle2 } from "lucide-react";
 
-export function ResolvedSummary() {
+export function ResolvedSummary({ count }: { count: number }) {
   return (
     <div className="flex w-full items-center justify-between rounded-lg border border-border bg-card p-4 lg:w-[30%]">
       <div className="flex flex-col gap-1">
@@ -8,7 +8,7 @@ export function ResolvedSummary() {
           Resolved incidents
         </div>
         <div className="flex items-baseline gap-2">
-          <span className="text-xl font-bold text-foreground">12</span>
+          <span className="text-xl font-bold text-foreground">{count}</span>
           <span className="text-[11px] text-muted-foreground">
             Total incidents resolved
           </span>

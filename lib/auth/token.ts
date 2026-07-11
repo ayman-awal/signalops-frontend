@@ -1,4 +1,7 @@
+import type { AuthUser } from "@/lib/auth/types";
+
 const TOKEN_KEY = "signalops_token";
+export const USER_KEY = "signalops_user";
 
 export function getToken(): string | null {
   if (typeof window === "undefined") {
@@ -19,4 +22,38 @@ export function removeToken(): void {
     return;
   }
   window.localStorage.removeItem(TOKEN_KEY);
+}
+
+export function getStoredUser(): AuthUser | null {
+  if (typeof window === "undefined") {
+    return null;
+  }
+  const raw = window.localStorage.getItem(USER_KEY);
+  if (!raw) {
+    return null;
+  }
+  try {
+    return JSON.parse(raw) as AuthUser;
+  } catch {
+    return null;
+  }
+}
+
+export function setStoredUser(user: AuthUser): void {
+  if (typeof window === "undefined") {
+    return;
+  }
+  window.localStorage.setItem(USER_KEY, JSON.stringify(user));
+}
+
+export function removeStoredUser(): void {
+  if (typeof window === "undefined") {
+    return;
+  }
+  window.localStorage.removeItem(USER_KEY);
+}
+
+export function clearSession(): void {
+  removeToken();
+  removeStoredUser();
 }

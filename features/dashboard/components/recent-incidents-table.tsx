@@ -1,80 +1,34 @@
 import { cn } from "@/lib/utils";
+import { formatRelativeTime } from "@/features/dashboard/lib/format";
+import type {
+  DashboardRecentIncident,
+  IncidentSeverity,
+  IncidentStatus,
+} from "@/features/dashboard/types/dashboard";
 
-type Severity = "critical" | "high" | "medium" | "low";
-type Status = "investigating" | "identified" | "resolved";
+const severityStyles: Record<IncidentSeverity, string> = {
+  CRITICAL: "bg-destructive/10 text-destructive",
+  HIGH: "bg-orange-100 text-orange-700",
+  MEDIUM: "bg-amber-100 text-amber-700",
+  LOW: "bg-muted text-muted-foreground",
+};
 
-interface Incident {
-  id: string;
-  title: string;
-  service: string;
-  severity: Severity;
-  status: Status;
-  source: string;
-  createdAgo: string;
+const statusStyles: Record<IncidentStatus, string> = {
+  TRIGGERED: "bg-destructive/10 text-destructive",
+  ACKNOWLEDGED: "bg-primary/10 text-primary",
+  INVESTIGATING: "bg-amber-100 text-amber-700",
+  RESOLVED: "bg-emerald-100 text-emerald-700",
+};
+
+function formatDisplayId(id: number): string {
+  return `INC-${String(id).padStart(4, "0")}`;
 }
 
-const incidents: Incident[] = [
-  {
-    id: "INC-2024-001",
-    title: "Payment timeout spike",
-    service: "payments-api",
-    severity: "critical",
-    status: "investigating",
-    source: "DataDog",
-    createdAgo: "8 min ago",
-  },
-  {
-    id: "INC-2024-002",
-    title: "High latency on user search",
-    service: "search-service",
-    severity: "high",
-    status: "identified",
-    source: "Sentry",
-    createdAgo: "22 min ago",
-  },
-  {
-    id: "INC-2024-003",
-    title: "DB connection pool nearing limit",
-    service: "postgres-main",
-    severity: "high",
-    status: "investigating",
-    source: "CloudWatch",
-    createdAgo: "1 hr ago",
-  },
-  {
-    id: "INC-2024-004",
-    title: "Intermittent 502s on CDN",
-    service: "edge-router",
-    severity: "medium",
-    status: "resolved",
-    source: "LogDNA",
-    createdAgo: "3 hrs ago",
-  },
-  {
-    id: "INC-2024-005",
-    title: "Minor pod restarts in EU-west",
-    service: "k8s-cluster-eu",
-    severity: "low",
-    status: "resolved",
-    source: "K8s Events",
-    createdAgo: "5 hrs ago",
-  },
-];
-
-const severityStyles: Record<Severity, string> = {
-  critical: "bg-destructive/10 text-destructive",
-  high: "bg-orange-100 text-orange-700",
-  medium: "bg-amber-100 text-amber-700",
-  low: "bg-muted text-muted-foreground",
-};
-
-const statusStyles: Record<Status, string> = {
-  investigating: "bg-amber-100 text-amber-700",
-  identified: "bg-primary/10 text-primary",
-  resolved: "bg-emerald-100 text-emerald-700",
-};
-
-export function RecentIncidentsTable() {
+export function RecentIncidentsTable({
+  incidents,
+}: {
+  incidents: DashboardRecentIncident[];
+}) {
   return (
     <div className="flex flex-col overflow-hidden rounded-lg border border-border bg-card">
       <div className="border-b border-border p-4">
@@ -93,60 +47,74 @@ export function RecentIncidentsTable() {
             </tr>
           </thead>
           <tbody className="divide-y divide-border text-sm">
-            {incidents.map((incident) => (
-              <tr
-                key={incident.id}
-                className={cn(
-                  "transition-colors hover:bg-accent",
-                  incident.status === "resolved" && "opacity-75"
-                )}
-              >
-                <td className="px-4 py-3">
-                  <div
-                    className={cn(
-                      "font-semibold",
-                      incident.status === "resolved"
-                        ? "text-foreground"
-                        : "text-primary"
-                    )}
-                  >
-                    {incident.title}
-                  </div>
-                  <div className="text-[11px] text-muted-foreground">
-                    {incident.id}
-                  </div>
-                </td>
-                <td className="px-4 py-3 font-mono text-xs text-muted-foreground">
-                  {incident.service}
-                </td>
-                <td className="px-4 py-3">
-                  <span
-                    className={cn(
-                      "inline-flex items-center rounded px-2 py-0.5 text-[10px] font-bold uppercase",
-                      severityStyles[incident.severity]
-                    )}
-                  >
-                    {incident.severity}
-                  </span>
-                </td>
-                <td className="px-4 py-3">
-                  <span
-                    className={cn(
-                      "inline-flex items-center rounded px-2 py-0.5 text-[10px] font-bold uppercase",
-                      statusStyles[incident.status]
-                    )}
-                  >
-                    {incident.status}
-                  </span>
-                </td>
-                <td className="px-4 py-3 text-muted-foreground">
-                  {incident.source}
-                </td>
-                <td className="whitespace-nowrap px-4 py-3 text-muted-foreground">
-                  {incident.createdAgo}
+            {incidents.length === 0 ? (
+              <tr>
+                <td colSpan={6} className="px-4 py-10 text-center">
+                  <p className="font-semibold text-foreground">
+                    No recent incidents
+                  </p>
+                  <p className="mt-1 text-sm text-muted-foreground">
+                    Incidents will appear here after verified webhook alerts
+                    are received.
+                  </p>
                 </td>
               </tr>
-            ))}
+            ) : (
+              incidents.map((incident) => (
+                <tr
+                  key={incident.id}
+                  className={cn(
+                    "transition-colors hover:bg-accent",
+                    incident.status === "RESOLVED" && "opacity-75"
+                  )}
+                >
+                  <td className="px-4 py-3">
+                    <div
+                      className={cn(
+                        "font-semibold",
+                        incident.status === "RESOLVED"
+                          ? "text-foreground"
+                          : "text-primary"
+                      )}
+                    >
+                      {incident.title}
+                    </div>
+                    <div className="text-[11px] text-muted-foreground">
+                      {formatDisplayId(incident.id)}
+                    </div>
+                  </td>
+                  <td className="px-4 py-3 font-mono text-xs text-muted-foreground">
+                    {incident.serviceName}
+                  </td>
+                  <td className="px-4 py-3">
+                    <span
+                      className={cn(
+                        "inline-flex items-center rounded px-2 py-0.5 text-[10px] font-bold uppercase",
+                        severityStyles[incident.severity]
+                      )}
+                    >
+                      {incident.severity}
+                    </span>
+                  </td>
+                  <td className="px-4 py-3">
+                    <span
+                      className={cn(
+                        "inline-flex items-center rounded px-2 py-0.5 text-[10px] font-bold uppercase",
+                        statusStyles[incident.status]
+                      )}
+                    >
+                      {incident.status}
+                    </span>
+                  </td>
+                  <td className="px-4 py-3 text-muted-foreground">
+                    {incident.source}
+                  </td>
+                  <td className="whitespace-nowrap px-4 py-3 text-muted-foreground">
+                    {formatRelativeTime(incident.createdAt)}
+                  </td>
+                </tr>
+              ))
+            )}
           </tbody>
         </table>
       </div>

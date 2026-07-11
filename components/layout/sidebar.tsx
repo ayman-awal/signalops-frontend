@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
+import { useQueryClient } from "@tanstack/react-query";
 import {
   LayoutDashboard,
   Server,
@@ -11,6 +12,8 @@ import {
 } from "lucide-react";
 
 import { cn } from "@/lib/utils";
+import { clearSession } from "@/lib/auth/token";
+import { useStoredUser } from "@/lib/auth/use-stored-user";
 
 const navItems = [
   { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
@@ -20,6 +23,15 @@ const navItems = [
 
 export function Sidebar() {
   const pathname = usePathname();
+  const router = useRouter();
+  const queryClient = useQueryClient();
+  const user = useStoredUser();
+
+  const handleLogout = () => {
+    clearSession();
+    queryClient.clear();
+    router.push("/login");
+  };
 
   return (
     <nav className="fixed left-0 top-0 hidden h-full w-60 flex-col border-r border-border bg-card py-6 md:flex">
@@ -61,11 +73,12 @@ export function Sidebar() {
       <div className="mt-auto flex flex-col gap-1 px-2">
         <div className="flex items-center gap-3 rounded-lg border-l-4 border-transparent px-4 py-2 text-muted-foreground">
           <CircleUserRound className="size-[18px]" />
-          <span>Ayman Awal</span>
+          <span>{user?.name ?? "Account"}</span>
         </div>
         <button
           type="button"
-          className="flex items-center gap-3 rounded-lg border-l-4 border-transparent px-4 py-2 text-left text-destructive transition-colors hover:bg-accent"
+          onClick={handleLogout}
+          className="flex cursor-pointer items-center gap-3 rounded-lg border-l-4 border-transparent px-4 py-2 text-left text-destructive transition-colors hover:bg-accent"
         >
           <LogOut className="size-[18px]" />
           <span>Logout</span>

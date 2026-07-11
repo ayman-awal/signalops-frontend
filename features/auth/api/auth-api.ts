@@ -1,4 +1,5 @@
 import { apiClient } from "@/lib/api/client";
+import type { AuthUser } from "@/lib/auth/types";
 
 export interface LoginCredentials {
   email: string;
@@ -8,12 +9,7 @@ export interface LoginCredentials {
 export interface LoginResponse {
   token: string;
   tokenType: string;
-  user: {
-    id: number;
-    name: string;
-    email: string;
-    role: string;
-  };
+  user: AuthUser;
 }
 
 export async function loginUser(
