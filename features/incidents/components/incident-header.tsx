@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { ArrowLeft, Check, Search, CheckCircle2 } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
@@ -55,17 +55,19 @@ export function IncidentHeader({
   severity,
   status,
 }: IncidentHeaderProps) {
+  const router = useRouter();
   const actions = actionsByStatus[status];
 
   return (
     <div>
-      <Link
-        href="/incidents"
-        className="mb-4 inline-flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-primary"
+      <button
+        type="button"
+        onClick={() => router.back()}
+        className="mb-4 inline-flex cursor-pointer items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-primary"
       >
         <ArrowLeft className="size-4" />
-        Back to incidents
-      </Link>
+        Back
+      </button>
 
       <div className="flex flex-col justify-between gap-4 md:flex-row md:items-start">
         <div>

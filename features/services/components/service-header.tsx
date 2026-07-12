@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { ArrowLeft, Pencil, MoreVertical } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
@@ -15,16 +15,19 @@ import { cn } from "@/lib/utils";
 import type { ServiceDetail } from "@/features/services/data/mock-service-details";
 
 export function ServiceHeader({ service }: { service: ServiceDetail }) {
+  const router = useRouter();
+
   return (
     <div className="mb-6 flex items-start justify-between gap-4">
       <div className="flex flex-col gap-2">
-        <Link
-          href="/services"
-          className="inline-flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-primary"
+        <button
+          type="button"
+          onClick={() => router.back()}
+          className="inline-flex cursor-pointer items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-primary"
         >
           <ArrowLeft className="size-4" />
-          Back to services
-        </Link>
+          Back
+        </button>
         <div className="flex items-center gap-3">
           <h1 className="text-[32px] font-semibold leading-tight text-foreground">
             {service.name}

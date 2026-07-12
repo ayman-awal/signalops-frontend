@@ -18,11 +18,11 @@ export function MetricCard({
 }) {
   return (
     <div className="rounded-lg border border-border bg-card p-4">
-      <div className="mb-1 flex items-start justify-between">
-        <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+      <div className="mb-1 flex items-start justify-between gap-2">
+        <span className="whitespace-nowrap text-xs font-semibold uppercase tracking-wider text-muted-foreground">
           {label}
         </span>
-        <Icon className="size-[18px] text-muted-foreground opacity-60" />
+        <Icon className="size-[18px] flex-shrink-0 text-muted-foreground opacity-60" />
       </div>
       <div className={cn("text-[32px] font-semibold text-foreground", valueClassName)}>
         {value}

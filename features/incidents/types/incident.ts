@@ -56,3 +56,29 @@ export interface IncidentDetail {
   timelineEvents: TimelineEvent[];
   comments: IncidentComment[];
 }
+
+export interface IncidentEventResponse {
+  id: number;
+  eventType: TimelineEventType;
+  message: string;
+  createdAt: string;
+}
+
+export interface IncidentListItemResponse {
+  id: number;
+  serviceId: number;
+  serviceName: string;
+  title: string;
+  description: string;
+  severity: Severity;
+  status: IncidentStatus;
+  source: string;
+  createdAt: string;
+  acknowledgedAt: string | null;
+  investigatingAt: string | null;
+  resolvedAt: string | null;
+}
+
+export interface IncidentDetailResponse extends IncidentListItemResponse {
+  events: IncidentEventResponse[];
+}

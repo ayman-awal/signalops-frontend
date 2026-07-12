@@ -2,7 +2,7 @@ import { CheckCircle2 } from "lucide-react";
 
 export function ResolvedSummary({ count }: { count: number }) {
   return (
-    <div className="flex w-full items-center justify-between rounded-lg border border-border bg-card p-4 lg:w-[30%]">
+    <div className="flex w-full items-center justify-between rounded-lg border border-border bg-card p-4">
       <div className="flex flex-col gap-1">
         <div className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
           Resolved incidents

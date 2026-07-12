@@ -28,7 +28,7 @@ export function DashboardSkeleton() {
         ))}
       </div>
 
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[65%_35%]">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[65fr_35fr]">
         <section className="overflow-hidden rounded-lg border border-border bg-card">
           <div className="flex items-center justify-between border-b border-border px-4 py-4">
             <h3 className="font-semibold text-foreground">Recent Incidents</h3>
@@ -74,33 +74,32 @@ export function DashboardSkeleton() {
           </div>
         </section>
 
-        <section className="space-y-6 rounded-lg border border-border bg-card p-6">
-          <h3 className="font-semibold text-foreground">
-            Severity Distribution
-          </h3>
-          <div className="space-y-4">
-            {severitySkeletonWidths.map((widths, index) => (
-              <div key={index} className="space-y-2">
-                <div className="flex items-center justify-between">
-                  <Skeleton className={`h-4 ${widths.label}`} />
-                  <Skeleton className="h-4 w-4" />
+        <div className="flex flex-col gap-6">
+          <section className="space-y-6 rounded-lg border border-border bg-card p-6">
+            <h3 className="font-semibold text-foreground">
+              Severity Distribution
+            </h3>
+            <div className="space-y-4">
+              {severitySkeletonWidths.map((widths, index) => (
+                <div key={index} className="space-y-2">
+                  <div className="flex items-center justify-between">
+                    <Skeleton className={`h-4 ${widths.label}`} />
+                    <Skeleton className="h-4 w-4" />
+                  </div>
+                  <div className="h-2 w-full overflow-hidden rounded-full bg-muted">
+                    <Skeleton className={`h-full ${widths.bar} rounded-full`} />
+                  </div>
                 </div>
-                <div className="h-2 w-full overflow-hidden rounded-full bg-muted">
-                  <Skeleton className={`h-full ${widths.bar} rounded-full`} />
-                </div>
-              </div>
-            ))}
-          </div>
-          <div className="border-t border-border pt-4">
-            <Skeleton className="h-12 w-full" />
-          </div>
-        </section>
-      </div>
+              ))}
+            </div>
+          </section>
 
-      <div className="flex w-full items-center justify-between rounded-lg border border-border bg-card p-4 lg:w-[30%]">
-        <div className="flex w-full flex-col gap-2">
-          <Skeleton className="h-4 w-32" />
-          <Skeleton className="h-6 w-16" />
+          <div className="flex w-full items-center justify-between rounded-lg border border-border bg-card p-4">
+            <div className="flex w-full flex-col gap-2">
+              <Skeleton className="h-4 w-32" />
+              <Skeleton className="h-6 w-16" />
+            </div>
+          </div>
         </div>
       </div>
     </>

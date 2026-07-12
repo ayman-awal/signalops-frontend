@@ -1,0 +1,58 @@
+import { formatDateTime, formatRelativeTime } from "@/features/incidents/lib/format";
+import type {
+  Incident,
+  IncidentDetail,
+  IncidentDetailResponse,
+  IncidentListItemResponse,
+} from "@/features/incidents/types/incident";
+
+function formatDisplayId(id: number): string {
+  return `INC-${String(id).padStart(4, "0")}`;
+}
+
+export function mapIncidentResponseToListItem(
+  response: IncidentListItemResponse
+): Incident {
+  return {
+    id: String(response.id),
+    displayId: formatDisplayId(response.id),
+    title: response.title,
+    serviceName: response.serviceName,
+    severity: response.severity,
+    status: response.status,
+    source: response.source,
+    createdAt: formatRelativeTime(response.createdAt),
+  };
+}
+
+export function mapIncidentResponseToDetail(
+  response: IncidentDetailResponse
+): IncidentDetail {
+  return {
+    id: String(response.id),
+    displayId: formatDisplayId(response.id),
+    title: response.title,
+    description: response.description,
+    serviceName: response.serviceName,
+    severity: response.severity,
+    status: response.status,
+    source: response.source,
+    createdAt: formatDateTime(response.createdAt),
+    acknowledgedAt: response.acknowledgedAt
+      ? formatDateTime(response.acknowledgedAt)
+      : null,
+    investigatingAt: response.investigatingAt
+      ? formatDateTime(response.investigatingAt)
+      : null,
+    resolvedAt: response.resolvedAt ? formatDateTime(response.resolvedAt) : null,
+    timelineEvents: response.events.map((event) => ({
+      id: String(event.id),
+      type: event.eventType,
+      message: event.message,
+      timestamp: formatDateTime(event.createdAt),
+    })),
+    // The API does not return comments yet — comments remain a local-only,
+    // ephemeral feature (see IncidentComments) until a backend endpoint exists.
+    comments: [],
+  };
+}

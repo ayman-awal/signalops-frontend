@@ -82,12 +82,13 @@ export function DashboardOverview() {
         />
       </div>
 
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[65%_35%]">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[65fr_35fr]">
         <RecentIncidentsTable incidents={data.recentIncidents} />
-        <SeverityBreakdown counts={activeSeverityCounts} />
+        <div className="flex flex-col gap-6">
+          <SeverityBreakdown counts={activeSeverityCounts} />
+          <ResolvedSummary count={data.resolvedIncidents} />
+        </div>
       </div>
-
-      <ResolvedSummary count={data.resolvedIncidents} />
     </>
   );
 }

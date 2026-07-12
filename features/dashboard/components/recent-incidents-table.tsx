@@ -1,3 +1,8 @@
+"use client";
+
+import { useRouter } from "next/navigation";
+import Link from "next/link";
+
 import { cn } from "@/lib/utils";
 import { formatRelativeTime } from "@/features/dashboard/lib/format";
 import type {
@@ -29,6 +34,8 @@ export function RecentIncidentsTable({
 }: {
   incidents: DashboardRecentIncident[];
 }) {
+  const router = useRouter();
+
   return (
     <div className="flex flex-col overflow-hidden rounded-lg border border-border bg-card">
       <div className="border-b border-border p-4">
@@ -63,22 +70,25 @@ export function RecentIncidentsTable({
               incidents.map((incident) => (
                 <tr
                   key={incident.id}
+                  onClick={() => router.push(`/incidents/${incident.id}`)}
                   className={cn(
-                    "transition-colors hover:bg-accent",
+                    "cursor-pointer transition-colors hover:bg-accent",
                     incident.status === "RESOLVED" && "opacity-75"
                   )}
                 >
                   <td className="px-4 py-3">
-                    <div
+                    <Link
+                      href={`/incidents/${incident.id}`}
+                      onClick={(event) => event.stopPropagation()}
                       className={cn(
-                        "font-semibold",
+                        "font-semibold hover:underline",
                         incident.status === "RESOLVED"
                           ? "text-foreground"
                           : "text-primary"
                       )}
                     >
                       {incident.title}
-                    </div>
+                    </Link>
                     <div className="text-[11px] text-muted-foreground">
                       {formatDisplayId(incident.id)}
                     </div>

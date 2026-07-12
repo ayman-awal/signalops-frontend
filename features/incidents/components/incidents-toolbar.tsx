@@ -1,10 +1,15 @@
 "use client";
 
-import { useMemo } from "react";
 import { Search } from "lucide-react";
 
 import { Input } from "@/components/ui/input";
-import { mockIncidents } from "@/features/incidents/data/mock-incidents";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import type {
   IncidentStatus,
   Severity,
@@ -21,10 +26,11 @@ interface IncidentsToolbarProps {
   onServiceChange: (value: string) => void;
   source: string | "ALL";
   onSourceChange: (value: string) => void;
+  services: string[];
+  sources: string[];
 }
 
-const selectClassName =
-  "h-9 cursor-pointer rounded-lg border border-input bg-transparent px-3 text-sm text-foreground outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50";
+const triggerClassName = "w-[150px] data-[size=default]:h-9";
 
 export function IncidentsToolbar({
   search,
@@ -37,16 +43,9 @@ export function IncidentsToolbar({
   onServiceChange,
   source,
   onSourceChange,
+  services,
+  sources,
 }: IncidentsToolbarProps) {
-  const services = useMemo(
-    () => Array.from(new Set(mockIncidents.map((i) => i.serviceName))).sort(),
-    []
-  );
-  const sources = useMemo(
-    () => Array.from(new Set(mockIncidents.map((i) => i.source))).sort(),
-    []
-  );
-
   return (
     <div className="flex flex-col items-stretch gap-4 rounded-t-lg border border-border bg-card p-4 md:flex-row md:items-center md:justify-between">
       <div className="relative w-full md:w-96">
@@ -65,72 +64,82 @@ export function IncidentsToolbar({
         <label className="sr-only" htmlFor="status-filter">
           Filter by status
         </label>
-        <select
-          id="status-filter"
+        <Select
           value={status}
-          onChange={(event) =>
-            onStatusChange(event.target.value as IncidentStatus | "ALL")
+          onValueChange={(value) =>
+            onStatusChange(value as IncidentStatus | "ALL")
           }
-          className={selectClassName}
         >
-          <option value="ALL">All statuses</option>
-          <option value="TRIGGERED">Triggered</option>
-          <option value="ACKNOWLEDGED">Acknowledged</option>
-          <option value="INVESTIGATING">Investigating</option>
-          <option value="RESOLVED">Resolved</option>
-        </select>
+          <SelectTrigger id="status-filter" className={triggerClassName}>
+            <SelectValue placeholder="All statuses" />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value="ALL">All statuses</SelectItem>
+            <SelectItem value="TRIGGERED">Triggered</SelectItem>
+            <SelectItem value="ACKNOWLEDGED">Acknowledged</SelectItem>
+            <SelectItem value="INVESTIGATING">Investigating</SelectItem>
+            <SelectItem value="RESOLVED">Resolved</SelectItem>
+          </SelectContent>
+        </Select>
 
         <label className="sr-only" htmlFor="severity-filter">
           Filter by severity
         </label>
-        <select
-          id="severity-filter"
+        <Select
           value={severity}
-          onChange={(event) =>
-            onSeverityChange(event.target.value as Severity | "ALL")
-          }
-          className={selectClassName}
+          onValueChange={(value) => onSeverityChange(value as Severity | "ALL")}
         >
-          <option value="ALL">All severities</option>
-          <option value="CRITICAL">Critical</option>
-          <option value="HIGH">High</option>
-          <option value="MEDIUM">Medium</option>
-          <option value="LOW">Low</option>
-        </select>
+          <SelectTrigger id="severity-filter" className={triggerClassName}>
+            <SelectValue placeholder="All severities" />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value="ALL">All severities</SelectItem>
+            <SelectItem value="CRITICAL">Critical</SelectItem>
+            <SelectItem value="HIGH">High</SelectItem>
+            <SelectItem value="MEDIUM">Medium</SelectItem>
+            <SelectItem value="LOW">Low</SelectItem>
+          </SelectContent>
+        </Select>
 
         <label className="sr-only" htmlFor="service-filter">
           Filter by service
         </label>
-        <select
-          id="service-filter"
+        <Select
           value={service}
-          onChange={(event) => onServiceChange(event.target.value)}
-          className={selectClassName}
+          onValueChange={(value) => onServiceChange(value ?? "ALL")}
         >
-          <option value="ALL">All services</option>
-          {services.map((name) => (
-            <option key={name} value={name}>
-              {name}
-            </option>
-          ))}
-        </select>
+          <SelectTrigger id="service-filter" className={triggerClassName}>
+            <SelectValue placeholder="All services" />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value="ALL">All services</SelectItem>
+            {services.map((name) => (
+              <SelectItem key={name} value={name}>
+                {name}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
 
         <label className="sr-only" htmlFor="source-filter">
           Filter by source
         </label>
-        <select
-          id="source-filter"
+        <Select
           value={source}
-          onChange={(event) => onSourceChange(event.target.value)}
-          className={selectClassName}
+          onValueChange={(value) => onSourceChange(value ?? "ALL")}
         >
-          <option value="ALL">All sources</option>
-          {sources.map((name) => (
-            <option key={name} value={name}>
-              {name}
-            </option>
-          ))}
-        </select>
+          <SelectTrigger id="source-filter" className={triggerClassName}>
+            <SelectValue placeholder="All sources" />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value="ALL">All sources</SelectItem>
+            {sources.map((name) => (
+              <SelectItem key={name} value={name}>
+                {name}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
       </div>
     </div>
   );

@@ -23,7 +23,7 @@ export default async function ServiceDetailPage({
     <div className="mx-auto max-w-[1440px]">
       <ServiceHeader service={service} />
 
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[65%_35%]">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[65fr_35fr]">
         <div className="flex flex-col gap-6">
           <ServiceOverview service={service} />
           <WebhookSetup webhookUrl={service.webhookUrl} />

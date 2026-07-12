@@ -1,16 +1,16 @@
 import { TriangleAlert, Siren, CheckCircle2 } from "lucide-react";
 
-import { mockIncidents } from "@/features/incidents/data/mock-incidents";
+import type { Incident } from "@/features/incidents/types/incident";
 
-export function IncidentsSummary() {
-  const active = mockIncidents.filter(
+export function IncidentsSummary({ incidents }: { incidents: Incident[] }) {
+  const active = incidents.filter(
     (incident) => incident.status !== "RESOLVED"
   ).length;
-  const critical = mockIncidents.filter(
+  const critical = incidents.filter(
     (incident) =>
       incident.severity === "CRITICAL" && incident.status !== "RESOLVED"
   ).length;
-  const resolved = mockIncidents.filter(
+  const resolved = incidents.filter(
     (incident) => incident.status === "RESOLVED"
   ).length;
 

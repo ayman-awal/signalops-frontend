@@ -1,8 +1,7 @@
 import { AuthGuard } from "@/components/auth/auth-guard";
 import { Sidebar } from "@/components/layout/sidebar";
 import { Topbar } from "@/components/layout/topbar";
-import { IncidentsSummary } from "@/features/incidents/components/incidents-summary";
-import { IncidentsTable } from "@/features/incidents/components/incidents-table";
+import { IncidentsView } from "@/features/incidents/components/incidents-view";
 
 export default function IncidentsPage() {
   return (
@@ -25,8 +24,7 @@ export default function IncidentsPage() {
                 </p>
               </div>
 
-              <IncidentsSummary />
-              <IncidentsTable />
+              <IncidentsView />
             </div>
           </main>
         </div>

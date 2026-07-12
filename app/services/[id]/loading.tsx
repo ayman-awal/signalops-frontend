@@ -19,7 +19,7 @@ export default function ServiceDetailLoading() {
         </div>
       </div>
 
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[65%_35%]">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[65fr_35fr]">
         <div className="flex flex-col gap-6">
           {/* Service overview skeleton */}
           <div className="rounded-lg border border-border bg-card p-6">

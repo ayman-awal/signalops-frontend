@@ -14,7 +14,6 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { cn } from "@/lib/utils";
 import { IncidentsToolbar } from "@/features/incidents/components/incidents-toolbar";
-import { mockIncidents } from "@/features/incidents/data/mock-incidents";
 import type {
   Incident,
   IncidentStatus,
@@ -37,7 +36,7 @@ const statusStyles: Record<IncidentStatus, string> = {
   RESOLVED: "bg-emerald-100 text-emerald-700",
 };
 
-export function IncidentsTable() {
+export function IncidentsTable({ incidents }: { incidents: Incident[] }) {
   const [search, setSearch] = useState("");
   const [status, setStatus] = useState<IncidentStatus | "ALL">("ALL");
   const [severity, setSeverity] = useState<Severity | "ALL">("ALL");
@@ -52,10 +51,19 @@ export function IncidentsTable() {
       setPage(1);
     };
 
+  const services = useMemo(
+    () => Array.from(new Set(incidents.map((i) => i.serviceName))).sort(),
+    [incidents]
+  );
+  const sources = useMemo(
+    () => Array.from(new Set(incidents.map((i) => i.source))).sort(),
+    [incidents]
+  );
+
   const filteredIncidents = useMemo(() => {
     const query = search.trim().toLowerCase();
 
-    return mockIncidents.filter((incident) => {
+    return incidents.filter((incident) => {
       const matchesQuery =
         query.length === 0 ||
         incident.title.toLowerCase().includes(query) ||
@@ -75,7 +83,7 @@ export function IncidentsTable() {
         matchesSource
       );
     });
-  }, [search, status, severity, service, source]);
+  }, [incidents, search, status, severity, service, source]);
 
   const totalPages = Math.max(
     1,
@@ -101,6 +109,8 @@ export function IncidentsTable() {
         onServiceChange={withPageReset(setService)}
         source={source}
         onSourceChange={withPageReset(setSource)}
+        services={services}
+        sources={sources}
       />
 
       <div className="overflow-x-auto bg-card">

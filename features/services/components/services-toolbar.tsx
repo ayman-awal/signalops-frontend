@@ -3,6 +3,13 @@
 import { Search } from "lucide-react";
 
 import { Input } from "@/components/ui/input";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import type { Environment } from "@/features/services/types/service";
 
 interface ServicesToolbarProps {
@@ -36,18 +43,24 @@ export function ServicesToolbar({
         <label htmlFor="environment-filter" className="sr-only">
           Filter by environment
         </label>
-        <select
-          id="environment-filter"
+        <Select
           value={environment}
-          onChange={(event) =>
-            onEnvironmentChange(event.target.value as Environment | "ALL")
+          onValueChange={(value) =>
+            onEnvironmentChange(value as Environment | "ALL")
           }
-          className="h-9 w-full cursor-pointer rounded-lg border border-input bg-transparent px-3 text-sm text-foreground outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 sm:w-48"
         >
-          <option value="ALL">All environments</option>
-          <option value="PRODUCTION">Production</option>
-          <option value="STAGING">Staging</option>
-        </select>
+          <SelectTrigger
+            id="environment-filter"
+            className="w-full data-[size=default]:h-9 sm:w-48"
+          >
+            <SelectValue placeholder="All environments" />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value="ALL">All environments</SelectItem>
+            <SelectItem value="PRODUCTION">Production</SelectItem>
+            <SelectItem value="STAGING">Staging</SelectItem>
+          </SelectContent>
+        </Select>
       </div>
     </div>
   );
