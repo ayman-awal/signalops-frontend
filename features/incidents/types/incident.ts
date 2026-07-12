@@ -54,7 +54,6 @@ export interface IncidentDetail {
   investigatingAt: string | null;
   resolvedAt: string | null;
   timelineEvents: TimelineEvent[];
-  comments: IncidentComment[];
 }
 
 export interface IncidentEventResponse {
@@ -81,4 +80,13 @@ export interface IncidentListItemResponse {
 
 export interface IncidentDetailResponse extends IncidentListItemResponse {
   events: IncidentEventResponse[];
+}
+
+export interface IncidentCommentResponse {
+  id: number;
+  incidentId: number;
+  userId: number;
+  userName: string;
+  comment: string;
+  createdAt: string;
 }

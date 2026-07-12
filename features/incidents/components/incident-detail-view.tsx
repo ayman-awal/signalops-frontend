@@ -62,7 +62,7 @@ export function IncidentDetailView({ id }: { id: string }) {
         <div className="flex flex-col gap-6 md:col-span-8">
           <IncidentOverview incident={incident} />
           <IncidentTimeline events={incident.timelineEvents} />
-          <IncidentComments comments={incident.comments} />
+          <IncidentComments incidentId={incident.id} />
         </div>
 
         <div className="flex flex-col gap-6 md:col-span-4">

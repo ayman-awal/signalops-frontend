@@ -1,6 +1,8 @@
 import { formatDateTime, formatRelativeTime } from "@/features/incidents/lib/format";
 import type {
   Incident,
+  IncidentComment,
+  IncidentCommentResponse,
   IncidentDetail,
   IncidentDetailResponse,
   IncidentListItemResponse,
@@ -51,8 +53,16 @@ export function mapIncidentResponseToDetail(
       message: event.message,
       timestamp: formatDateTime(event.createdAt),
     })),
-    // The API does not return comments yet — comments remain a local-only,
-    // ephemeral feature (see IncidentComments) until a backend endpoint exists.
-    comments: [],
+  };
+}
+
+export function mapCommentResponseToComment(
+  response: IncidentCommentResponse
+): IncidentComment {
+  return {
+    id: String(response.id),
+    authorName: response.userName,
+    timestamp: formatDateTime(response.createdAt),
+    body: response.comment,
   };
 }
