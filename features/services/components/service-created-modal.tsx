@@ -9,12 +9,11 @@ import { DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { cn } from "@/lib/utils";
 import type { Environment } from "@/features/services/types/service";
 
-const WEBHOOK_URL = "http://localhost:8080/api/webhooks/services/1/alerts";
-const WEBHOOK_SECRET = "sig_K8sLm92pQx7aB3";
-
 interface ServiceCreatedModalProps {
   serviceName: string;
   environment: Environment;
+  webhookUrl: string;
+  webhookSecret: string;
   onDone: () => void;
   onViewService: () => void;
 }
@@ -71,6 +70,8 @@ function CopyIconButton({ value, label }: { value: string; label: string }) {
 export function ServiceCreatedModal({
   serviceName,
   environment,
+  webhookUrl,
+  webhookSecret,
   onDone,
   onViewService,
 }: ServiceCreatedModalProps) {
@@ -124,10 +125,10 @@ export function ServiceCreatedModal({
           <div className="flex gap-2">
             <FieldBox>
               <code className="truncate font-mono text-sm text-foreground">
-                {WEBHOOK_URL}
+                {webhookUrl}
               </code>
             </FieldBox>
-            <CopyIconButton value={WEBHOOK_URL} label="Copy webhook URL" />
+            <CopyIconButton value={webhookUrl} label="Copy webhook URL" />
           </div>
         </div>
 
@@ -139,8 +140,8 @@ export function ServiceCreatedModal({
             <FieldBox>
               <code className="truncate font-mono text-sm text-foreground">
                 {isSecretVisible
-                  ? WEBHOOK_SECRET
-                  : "•".repeat(WEBHOOK_SECRET.length)}
+                  ? webhookSecret
+                  : "•".repeat(webhookSecret.length)}
               </code>
               <button
                 type="button"
@@ -157,7 +158,7 @@ export function ServiceCreatedModal({
                 )}
               </button>
             </FieldBox>
-            <CopyIconButton value={WEBHOOK_SECRET} label="Copy webhook secret" />
+            <CopyIconButton value={webhookSecret} label="Copy webhook secret" />
           </div>
         </div>
 

@@ -12,6 +12,14 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import {
+  Table,
+  TableHeader,
+  TableBody,
+  TableRow,
+  TableHead,
+  TableCell,
+} from "@/components/ui/table";
 import { cn } from "@/lib/utils";
 import { IncidentsToolbar } from "@/features/incidents/components/incidents-toolbar";
 import type {
@@ -113,50 +121,34 @@ export function IncidentsTable({ incidents }: { incidents: Incident[] }) {
         sources={sources}
       />
 
-      <div className="overflow-x-auto bg-card">
-        <table className="w-full border-collapse text-left">
-          <thead>
-            <tr className="border-b border-border bg-muted/30">
-              <th className="px-4 py-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                Incident
-              </th>
-              <th className="px-4 py-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                Service
-              </th>
-              <th className="px-4 py-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                Severity
-              </th>
-              <th className="px-4 py-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                Status
-              </th>
-              <th className="px-4 py-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                Source
-              </th>
-              <th className="px-4 py-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                Created
-              </th>
-              <th className="px-4 py-3 text-right text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                Actions
-              </th>
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-border">
-            {pageIncidents.map((incident) => (
-              <IncidentRow key={incident.id} incident={incident} />
-            ))}
-            {pageIncidents.length === 0 && (
-              <tr>
-                <td
-                  colSpan={7}
-                  className="px-4 py-8 text-center text-sm text-muted-foreground"
-                >
-                  No incidents match your filters.
-                </td>
-              </tr>
-            )}
-          </tbody>
-        </table>
-      </div>
+      <Table className="bg-card">
+        <TableHeader>
+          <TableRow>
+            <TableHead>Incident</TableHead>
+            <TableHead>Service</TableHead>
+            <TableHead>Severity</TableHead>
+            <TableHead>Status</TableHead>
+            <TableHead>Source</TableHead>
+            <TableHead>Created</TableHead>
+            <TableHead className="text-right">Actions</TableHead>
+          </TableRow>
+        </TableHeader>
+        <TableBody>
+          {pageIncidents.map((incident) => (
+            <IncidentRow key={incident.id} incident={incident} />
+          ))}
+          {pageIncidents.length === 0 && (
+            <TableRow>
+              <TableCell
+                colSpan={7}
+                className="py-8 text-center text-sm text-muted-foreground"
+              >
+                No incidents match your filters.
+              </TableCell>
+            </TableRow>
+          )}
+        </TableBody>
+      </Table>
 
       <div className="flex items-center justify-between border-t border-border bg-card px-4 py-3">
         <span className="text-sm text-muted-foreground">
@@ -212,11 +204,11 @@ function IncidentRow({ incident }: { incident: Incident }) {
   const router = useRouter();
 
   return (
-    <tr
+    <TableRow
       onClick={() => router.push(`/incidents/${incident.id}`)}
-      className="group cursor-pointer transition-colors hover:bg-accent"
+      className="group cursor-pointer hover:bg-accent"
     >
-      <td className="px-4 py-3">
+      <TableCell>
         <Link
           href={`/incidents/${incident.id}`}
           className="font-semibold text-foreground hover:text-primary hover:underline"
@@ -226,23 +218,23 @@ function IncidentRow({ incident }: { incident: Incident }) {
         <div className="font-mono text-xs text-muted-foreground">
           {incident.displayId}
         </div>
-      </td>
-      <td className="px-4 py-3 text-foreground">{incident.serviceName}</td>
-      <td className="px-4 py-3">
+      </TableCell>
+      <TableCell className="text-foreground">{incident.serviceName}</TableCell>
+      <TableCell>
         <Badge className={cn("border-none", severityStyles[incident.severity])}>
           {incident.severity}
         </Badge>
-      </td>
-      <td className="px-4 py-3">
+      </TableCell>
+      <TableCell>
         <Badge className={cn("border-none", statusStyles[incident.status])}>
           {incident.status}
         </Badge>
-      </td>
-      <td className="px-4 py-3 text-muted-foreground">{incident.source}</td>
-      <td className="px-4 py-3 text-muted-foreground">
+      </TableCell>
+      <TableCell className="text-muted-foreground">{incident.source}</TableCell>
+      <TableCell className="text-muted-foreground">
         {incident.createdAt}
-      </td>
-      <td className="px-4 py-3 text-right">
+      </TableCell>
+      <TableCell className="text-right">
         <div onClick={(event) => event.stopPropagation()}>
           <DropdownMenu>
             <DropdownMenuTrigger
@@ -283,7 +275,7 @@ function IncidentRow({ incident }: { incident: Incident }) {
             </DropdownMenuContent>
           </DropdownMenu>
         </div>
-      </td>
-    </tr>
+      </TableCell>
+    </TableRow>
   );
 }

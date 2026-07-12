@@ -1,4 +1,12 @@
 import { Skeleton } from "@/components/ui/skeleton";
+import {
+  Table,
+  TableHeader,
+  TableBody,
+  TableRow,
+  TableHead,
+  TableCell,
+} from "@/components/ui/table";
 
 const metricSkeletonWidths = [
   { label: "w-12", value: "w-24" },
@@ -34,44 +42,34 @@ export function DashboardSkeleton() {
             <h3 className="font-semibold text-foreground">Recent Incidents</h3>
             <Skeleton className="h-4 w-20" />
           </div>
-          <div className="overflow-x-auto">
-            <table className="w-full border-collapse text-left">
-              <thead className="border-b border-border bg-muted/50">
-                <tr>
-                  <th className="px-4 py-3 text-[11px] font-semibold uppercase text-muted-foreground">
-                    ID
-                  </th>
-                  <th className="px-4 py-3 text-[11px] font-semibold uppercase text-muted-foreground">
-                    Title
-                  </th>
-                  <th className="px-4 py-3 text-[11px] font-semibold uppercase text-muted-foreground">
-                    Status
-                  </th>
-                  <th className="px-4 py-3 text-right text-[11px] font-semibold uppercase text-muted-foreground">
-                    Time
-                  </th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-border">
-                {rowSkeletonWidths.map((width, index) => (
-                  <tr key={index}>
-                    <td className="px-4 py-4">
-                      <Skeleton className="h-4 w-12" />
-                    </td>
-                    <td className="px-4 py-4">
-                      <Skeleton className={`h-4 ${width}`} />
-                    </td>
-                    <td className="px-4 py-4">
-                      <Skeleton className="h-6 w-16 rounded-full" />
-                    </td>
-                    <td className="flex justify-end px-4 py-4">
-                      <Skeleton className="h-4 w-16" />
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+          <Table>
+            <TableHeader>
+              <TableRow>
+                <TableHead>ID</TableHead>
+                <TableHead>Title</TableHead>
+                <TableHead>Status</TableHead>
+                <TableHead className="text-right">Time</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {rowSkeletonWidths.map((width, index) => (
+                <TableRow key={index}>
+                  <TableCell>
+                    <Skeleton className="h-4 w-12" />
+                  </TableCell>
+                  <TableCell>
+                    <Skeleton className={`h-4 ${width}`} />
+                  </TableCell>
+                  <TableCell>
+                    <Skeleton className="h-6 w-16 rounded-full" />
+                  </TableCell>
+                  <TableCell className="flex justify-end">
+                    <Skeleton className="h-4 w-16" />
+                  </TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
         </section>
 
         <div className="flex flex-col gap-6">

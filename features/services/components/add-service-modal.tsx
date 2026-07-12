@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { useForm, Controller } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { Loader2, X } from "lucide-react";
 
 import { cn } from "@/lib/utils";
@@ -27,27 +28,23 @@ import {
 } from "@/components/ui/select";
 import { AddServiceButton } from "@/features/services/components/add-service-button";
 import { ServiceCreatedModal } from "@/features/services/components/service-created-modal";
-import { mockServices } from "@/features/services/data/mock-services";
+import { createService } from "@/features/services/api/services-api";
 import {
   serviceSchema,
   type ServiceFormValues,
 } from "@/features/services/schemas/service-schema";
-import type { Environment } from "@/features/services/types/service";
-
-interface CreatedService {
-  id: string;
-  name: string;
-  environment: Environment;
-}
+import type {
+  Environment,
+  MonitoredServiceResponse,
+} from "@/features/services/types/service";
 
 export function AddServiceModal() {
   const router = useRouter();
+  const queryClient = useQueryClient();
   const [open, setOpen] = useState(false);
   const [stage, setStage] = useState<"form" | "success">("form");
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [createdService, setCreatedService] = useState<CreatedService | null>(
-    null
-  );
+  const [createdService, setCreatedService] =
+    useState<MonitoredServiceResponse | null>(null);
 
   const {
     register,
@@ -60,15 +57,25 @@ export function AddServiceModal() {
     defaultValues: { name: "", description: "", environment: "" },
   });
 
+  const createServiceMutation = useMutation({
+    mutationFn: createService,
+    onSuccess: (data) => {
+      queryClient.invalidateQueries({ queryKey: ["services"] });
+      setCreatedService(data);
+      setStage("success");
+    },
+  });
+
   const closeAndReset = () => {
     setOpen(false);
     setStage("form");
     setCreatedService(null);
+    createServiceMutation.reset();
     reset();
   };
 
   const handleOpenChange = (next: boolean) => {
-    if (isSubmitting) return;
+    if (createServiceMutation.isPending) return;
     if (next) {
       setOpen(true);
     } else {
@@ -76,16 +83,12 @@ export function AddServiceModal() {
     }
   };
 
-  const onSubmit = async (values: ServiceFormValues) => {
-    setIsSubmitting(true);
-    await new Promise((resolve) => setTimeout(resolve, 1200));
-    setCreatedService({
-      id: String(mockServices.length + 1),
+  const onSubmit = (values: ServiceFormValues) => {
+    createServiceMutation.mutate({
       name: values.name,
+      description: values.description,
       environment: values.environment as Environment,
     });
-    setIsSubmitting(false);
-    setStage("success");
   };
 
   const handleViewService = () => {
@@ -120,7 +123,7 @@ export function AddServiceModal() {
               <button
                 type="button"
                 onClick={closeAndReset}
-                disabled={isSubmitting}
+                disabled={createServiceMutation.isPending}
                 aria-label="Close"
                 className="rounded-full p-1 text-muted-foreground transition-colors hover:bg-accent hover:text-foreground disabled:pointer-events-none disabled:opacity-50"
               >
@@ -140,7 +143,7 @@ export function AddServiceModal() {
                   id="service-name"
                   type="text"
                   placeholder="payments-api"
-                  disabled={isSubmitting}
+                  disabled={createServiceMutation.isPending}
                   aria-invalid={!!errors.name}
                   className="h-10"
                   {...register("name")}
@@ -166,7 +169,7 @@ export function AddServiceModal() {
                 <Textarea
                   id="service-description"
                   placeholder="Handles payment authorization and checkout processing."
-                  disabled={isSubmitting}
+                  disabled={createServiceMutation.isPending}
                   aria-invalid={!!errors.description}
                   className="h-32 resize-none"
                   {...register("description")}
@@ -192,7 +195,7 @@ export function AddServiceModal() {
                     <Select
                       value={field.value || undefined}
                       onValueChange={field.onChange}
-                      disabled={isSubmitting}
+                      disabled={createServiceMutation.isPending}
                     >
                       <SelectTrigger
                         id="service-environment"
@@ -214,13 +217,19 @@ export function AddServiceModal() {
                   </p>
                 )}
               </div>
+
+              {createServiceMutation.isError && (
+                <p className="text-sm text-destructive" role="alert">
+                  Unable to create service. Please try again.
+                </p>
+              )}
             </div>
 
             <div className="flex justify-end gap-3 border-t border-border bg-muted/30 p-6">
               <Button
                 type="button"
                 variant="outline"
-                disabled={isSubmitting}
+                disabled={createServiceMutation.isPending}
                 onClick={closeAndReset}
                 className="h-9"
               >
@@ -228,11 +237,11 @@ export function AddServiceModal() {
               </Button>
               <Button
                 type="submit"
-                disabled={isSubmitting || (isSubmitted && !isValid)}
+                disabled={createServiceMutation.isPending || (isSubmitted && !isValid)}
                 className="h-9 gap-2"
               >
-                {isSubmitting && <Loader2 className="size-4 animate-spin" />}
-                {isSubmitting ? "Creating service…" : "Create service"}
+                {createServiceMutation.isPending && <Loader2 className="size-4 animate-spin" />}
+                {createServiceMutation.isPending ? "Creating service…" : "Create service"}
               </Button>
             </div>
           </form>
@@ -241,6 +250,8 @@ export function AddServiceModal() {
             <ServiceCreatedModal
               serviceName={createdService.name}
               environment={createdService.environment}
+              webhookUrl={createdService.webhookUrl}
+              webhookSecret={createdService.webhookSecret}
               onDone={closeAndReset}
               onViewService={handleViewService}
             />

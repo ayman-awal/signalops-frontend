@@ -1,7 +1,9 @@
 "use client";
 
+import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { ArrowLeft, Pencil, MoreVertical } from "lucide-react";
+import { useQueryClient } from "@tanstack/react-query";
+import { ArrowLeft, MoreVertical, Pencil } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -12,10 +14,15 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { cn } from "@/lib/utils";
-import type { ServiceDetail } from "@/features/services/data/mock-service-details";
+import { EditServiceModal } from "@/features/services/components/edit-service-modal";
+import { DeleteServiceDialog } from "@/features/services/components/delete-service-dialog";
+import type { ServiceDetail } from "@/features/services/types/service";
 
 export function ServiceHeader({ service }: { service: ServiceDetail }) {
   const router = useRouter();
+  const queryClient = useQueryClient();
+  const [editOpen, setEditOpen] = useState(false);
+  const [deleteOpen, setDeleteOpen] = useState(false);
 
   return (
     <div className="mb-6 flex items-start justify-between gap-4">
@@ -51,7 +58,7 @@ export function ServiceHeader({ service }: { service: ServiceDetail }) {
           type="button"
           variant="outline"
           className="h-9 gap-2"
-          onClick={() => console.log("Edit service", service.id)}
+          onClick={() => setEditOpen(true)}
         >
           <Pencil className="size-4" />
           Edit service
@@ -66,13 +73,29 @@ export function ServiceHeader({ service }: { service: ServiceDetail }) {
           <DropdownMenuContent align="end">
             <DropdownMenuItem
               variant="destructive"
-              onClick={() => console.log("Delete service", service.id)}
+              onClick={() => setDeleteOpen(true)}
             >
               Delete service
             </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
       </div>
+
+      <EditServiceModal
+        service={service}
+        open={editOpen}
+        onOpenChange={setEditOpen}
+      />
+      <DeleteServiceDialog
+        open={deleteOpen}
+        onOpenChange={setDeleteOpen}
+        serviceId={service.id}
+        serviceName={service.name}
+        onDeleted={() => {
+          queryClient.invalidateQueries({ queryKey: ["services"] });
+          router.push("/services");
+        }}
+      />
     </div>
   );
 }

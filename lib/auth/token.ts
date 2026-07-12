@@ -3,11 +3,33 @@ import type { AuthUser } from "@/lib/auth/types";
 const TOKEN_KEY = "signalops_token";
 export const USER_KEY = "signalops_user";
 
+function isTokenExpired(token: string): boolean {
+  const parts = token.split(".");
+  if (parts.length !== 3) {
+    return false;
+  }
+  try {
+    const base64 = parts[1].replace(/-/g, "+").replace(/_/g, "/");
+    const padded = base64.padEnd(Math.ceil(base64.length / 4) * 4, "=");
+    const payload = JSON.parse(atob(padded)) as { exp?: number };
+    return typeof payload.exp === "number"
+      ? Date.now() >= payload.exp * 1000
+      : false;
+  } catch {
+    return false;
+  }
+}
+
 export function getToken(): string | null {
   if (typeof window === "undefined") {
     return null;
   }
-  return window.localStorage.getItem(TOKEN_KEY);
+  const token = window.localStorage.getItem(TOKEN_KEY);
+  if (token && isTokenExpired(token)) {
+    clearSession();
+    return null;
+  }
+  return token;
 }
 
 export function setToken(token: string): void {

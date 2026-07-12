@@ -12,11 +12,15 @@ import {
 } from "@/components/ui/select";
 import type { Environment } from "@/features/services/types/service";
 
+export type ServicesSortOrder = "NEWEST" | "OLDEST";
+
 interface ServicesToolbarProps {
   search: string;
   onSearchChange: (value: string) => void;
   environment: Environment | "ALL";
   onEnvironmentChange: (value: Environment | "ALL") => void;
+  sort: ServicesSortOrder;
+  onSortChange: (value: ServicesSortOrder) => void;
 }
 
 export function ServicesToolbar({
@@ -24,6 +28,8 @@ export function ServicesToolbar({
   onSearchChange,
   environment,
   onEnvironmentChange,
+  sort,
+  onSortChange,
 }: ServicesToolbarProps) {
   return (
     <div className="flex flex-col items-center justify-between gap-4 border-b border-border bg-card p-4 sm:flex-row">
@@ -59,6 +65,25 @@ export function ServicesToolbar({
             <SelectItem value="ALL">All environments</SelectItem>
             <SelectItem value="PRODUCTION">Production</SelectItem>
             <SelectItem value="STAGING">Staging</SelectItem>
+          </SelectContent>
+        </Select>
+
+        <label htmlFor="created-sort" className="sr-only">
+          Sort by created date
+        </label>
+        <Select
+          value={sort}
+          onValueChange={(value) => onSortChange(value as ServicesSortOrder)}
+        >
+          <SelectTrigger
+            id="created-sort"
+            className="w-full data-[size=default]:h-9 sm:w-48"
+          >
+            <SelectValue placeholder="Sort by created" />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value="NEWEST">Newest first</SelectItem>
+            <SelectItem value="OLDEST">Oldest first</SelectItem>
           </SelectContent>
         </Select>
       </div>

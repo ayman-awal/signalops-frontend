@@ -1,10 +1,9 @@
 import { Skeleton } from "@/components/ui/skeleton";
 
-export default function ServiceDetailLoading() {
+export function ServiceDetailSkeleton() {
   return (
-    <div className="mx-auto max-w-[1440px] space-y-6">
-      {/* Header skeleton */}
-      <div className="flex items-start justify-between gap-4">
+    <>
+      <div className="mb-6 flex items-start justify-between gap-4">
         <div className="flex flex-col gap-2">
           <Skeleton className="h-4 w-28" />
           <div className="flex items-center gap-3">
@@ -21,7 +20,6 @@ export default function ServiceDetailLoading() {
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-[65fr_35fr]">
         <div className="flex flex-col gap-6">
-          {/* Service overview skeleton */}
           <div className="rounded-lg border border-border bg-card p-6">
             <Skeleton className="mb-4 h-5 w-40" />
             <div className="grid grid-cols-2 gap-y-6">
@@ -48,7 +46,6 @@ export default function ServiceDetailLoading() {
             </div>
           </div>
 
-          {/* Webhook setup skeleton */}
           <div className="rounded-lg border border-border bg-card p-6">
             <Skeleton className="mb-1 h-5 w-32" />
             <Skeleton className="mb-6 h-4 w-64" />
@@ -70,7 +67,6 @@ export default function ServiceDetailLoading() {
         </div>
 
         <div className="flex flex-col gap-6">
-          {/* Webhook credentials skeleton */}
           <div className="rounded-lg border border-border bg-card p-6">
             <Skeleton className="mb-4 h-5 w-40" />
             <div className="space-y-4">
@@ -86,7 +82,6 @@ export default function ServiceDetailLoading() {
             </div>
           </div>
 
-          {/* Service metadata skeleton */}
           <div className="rounded-lg border border-border bg-card p-6">
             <Skeleton className="mb-4 h-5 w-32" />
             <div className="space-y-4">
@@ -106,6 +101,6 @@ export default function ServiceDetailLoading() {
           </div>
         </div>
       </div>
-    </div>
+    </>
   );
 }

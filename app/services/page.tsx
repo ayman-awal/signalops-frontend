@@ -2,7 +2,7 @@ import { AuthGuard } from "@/components/auth/auth-guard";
 import { Sidebar } from "@/components/layout/sidebar";
 import { Topbar } from "@/components/layout/topbar";
 import { AddServiceModal } from "@/features/services/components/add-service-modal";
-import { ServicesTable } from "@/features/services/components/services-table";
+import { ServicesView } from "@/features/services/components/services-view";
 
 export default function ServicesPage() {
   return (
@@ -28,7 +28,7 @@ export default function ServicesPage() {
                 <AddServiceModal />
               </div>
 
-              <ServicesTable />
+              <ServicesView />
             </div>
           </main>
         </div>

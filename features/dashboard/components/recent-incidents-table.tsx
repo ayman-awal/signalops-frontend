@@ -3,6 +3,15 @@
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 
+import { Badge } from "@/components/ui/badge";
+import {
+  Table,
+  TableHeader,
+  TableBody,
+  TableRow,
+  TableHead,
+  TableCell,
+} from "@/components/ui/table";
 import { cn } from "@/lib/utils";
 import { formatRelativeTime } from "@/features/dashboard/lib/format";
 import type {
@@ -41,93 +50,91 @@ export function RecentIncidentsTable({
       <div className="border-b border-border p-4">
         <h3 className="font-semibold text-foreground">Recent Incidents</h3>
       </div>
-      <div className="overflow-x-auto">
-        <table className="w-full border-collapse text-left">
-          <thead className="border-b border-border text-[11px] font-semibold uppercase text-muted-foreground">
-            <tr>
-              <th className="px-4 py-3">Incident</th>
-              <th className="px-4 py-3">Service</th>
-              <th className="px-4 py-3">Severity</th>
-              <th className="px-4 py-3">Status</th>
-              <th className="px-4 py-3">Source</th>
-              <th className="px-4 py-3">Created</th>
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-border text-sm">
-            {incidents.length === 0 ? (
-              <tr>
-                <td colSpan={6} className="px-4 py-10 text-center">
-                  <p className="font-semibold text-foreground">
-                    No recent incidents
-                  </p>
-                  <p className="mt-1 text-sm text-muted-foreground">
-                    Incidents will appear here after verified webhook alerts
-                    are received.
-                  </p>
-                </td>
-              </tr>
-            ) : (
-              incidents.map((incident) => (
-                <tr
-                  key={incident.id}
-                  onClick={() => router.push(`/incidents/${incident.id}`)}
-                  className={cn(
-                    "cursor-pointer transition-colors hover:bg-accent",
-                    incident.status === "RESOLVED" && "opacity-75"
-                  )}
-                >
-                  <td className="px-4 py-3">
-                    <Link
-                      href={`/incidents/${incident.id}`}
-                      onClick={(event) => event.stopPropagation()}
-                      className={cn(
-                        "font-semibold hover:underline",
-                        incident.status === "RESOLVED"
-                          ? "text-foreground"
-                          : "text-primary"
-                      )}
-                    >
-                      {incident.title}
-                    </Link>
-                    <div className="text-[11px] text-muted-foreground">
-                      {formatDisplayId(incident.id)}
-                    </div>
-                  </td>
-                  <td className="px-4 py-3 font-mono text-xs text-muted-foreground">
-                    {incident.serviceName}
-                  </td>
-                  <td className="px-4 py-3">
-                    <span
-                      className={cn(
-                        "inline-flex items-center rounded px-2 py-0.5 text-[10px] font-bold uppercase",
-                        severityStyles[incident.severity]
-                      )}
-                    >
-                      {incident.severity}
-                    </span>
-                  </td>
-                  <td className="px-4 py-3">
-                    <span
-                      className={cn(
-                        "inline-flex items-center rounded px-2 py-0.5 text-[10px] font-bold uppercase",
-                        statusStyles[incident.status]
-                      )}
-                    >
-                      {incident.status}
-                    </span>
-                  </td>
-                  <td className="px-4 py-3 text-muted-foreground">
-                    {incident.source}
-                  </td>
-                  <td className="whitespace-nowrap px-4 py-3 text-muted-foreground">
-                    {formatRelativeTime(incident.createdAt)}
-                  </td>
-                </tr>
-              ))
-            )}
-          </tbody>
-        </table>
-      </div>
+      <Table>
+        <TableHeader>
+          <TableRow>
+            <TableHead>Incident</TableHead>
+            <TableHead>Service</TableHead>
+            <TableHead>Severity</TableHead>
+            <TableHead>Status</TableHead>
+            <TableHead>Source</TableHead>
+            <TableHead>Created</TableHead>
+          </TableRow>
+        </TableHeader>
+        <TableBody>
+          {incidents.length === 0 ? (
+            <TableRow>
+              <TableCell colSpan={6} className="py-10 text-center">
+                <p className="font-semibold text-foreground">
+                  No recent incidents
+                </p>
+                <p className="mt-1 text-sm text-muted-foreground">
+                  Incidents will appear here after verified webhook alerts
+                  are received.
+                </p>
+              </TableCell>
+            </TableRow>
+          ) : (
+            incidents.map((incident) => (
+              <TableRow
+                key={incident.id}
+                onClick={() => router.push(`/incidents/${incident.id}`)}
+                className={cn(
+                  "cursor-pointer hover:bg-accent",
+                  incident.status === "RESOLVED" && "opacity-75"
+                )}
+              >
+                <TableCell>
+                  <Link
+                    href={`/incidents/${incident.id}`}
+                    onClick={(event) => event.stopPropagation()}
+                    className={cn(
+                      "font-semibold hover:underline",
+                      incident.status === "RESOLVED"
+                        ? "text-foreground"
+                        : "text-primary"
+                    )}
+                  >
+                    {incident.title}
+                  </Link>
+                  <div className="text-xs text-muted-foreground">
+                    {formatDisplayId(incident.id)}
+                  </div>
+                </TableCell>
+                <TableCell className="font-mono text-xs text-muted-foreground">
+                  {incident.serviceName}
+                </TableCell>
+                <TableCell>
+                  <Badge
+                    className={cn(
+                      "border-none",
+                      severityStyles[incident.severity]
+                    )}
+                  >
+                    {incident.severity}
+                  </Badge>
+                </TableCell>
+                <TableCell>
+                  <Badge
+                    className={cn(
+                      "border-none",
+                      statusStyles[incident.status]
+                    )}
+                  >
+                    {incident.status}
+                  </Badge>
+                </TableCell>
+                <TableCell className="text-muted-foreground">
+                  {incident.source}
+                </TableCell>
+                <TableCell className="whitespace-nowrap text-muted-foreground">
+                  {formatRelativeTime(incident.createdAt)}
+                </TableCell>
+              </TableRow>
+            ))
+          )}
+        </TableBody>
+      </Table>
     </div>
   );
 }

@@ -1,4 +1,4 @@
-import type { ServiceDetail } from "@/features/services/data/mock-service-details";
+import type { ServiceDetail } from "@/features/services/types/service";
 
 export function ServiceOverview({ service }: { service: ServiceDetail }) {
   return (
