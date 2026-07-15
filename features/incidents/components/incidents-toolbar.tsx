@@ -15,6 +15,8 @@ import type {
   Severity,
 } from "@/features/incidents/types/incident";
 
+export type IncidentsSortOrder = "NEWEST" | "OLDEST";
+
 interface IncidentsToolbarProps {
   search: string;
   onSearchChange: (value: string) => void;
@@ -26,6 +28,8 @@ interface IncidentsToolbarProps {
   onServiceChange: (value: string) => void;
   source: string | "ALL";
   onSourceChange: (value: string) => void;
+  sort: IncidentsSortOrder;
+  onSortChange: (value: IncidentsSortOrder) => void;
   services: string[];
   sources: string[];
 }
@@ -43,6 +47,8 @@ export function IncidentsToolbar({
   onServiceChange,
   source,
   onSourceChange,
+  sort,
+  onSortChange,
   services,
   sources,
 }: IncidentsToolbarProps) {
@@ -138,6 +144,22 @@ export function IncidentsToolbar({
                 {name}
               </SelectItem>
             ))}
+          </SelectContent>
+        </Select>
+
+        <label className="sr-only" htmlFor="created-sort">
+          Sort by created date
+        </label>
+        <Select
+          value={sort}
+          onValueChange={(value) => onSortChange(value as IncidentsSortOrder)}
+        >
+          <SelectTrigger id="created-sort" className={triggerClassName}>
+            <SelectValue placeholder="Sort by created" />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value="NEWEST">Newest first</SelectItem>
+            <SelectItem value="OLDEST">Oldest first</SelectItem>
           </SelectContent>
         </Select>
       </div>

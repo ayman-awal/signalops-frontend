@@ -15,6 +15,7 @@ export interface Incident {
   status: IncidentStatus;
   source: string;
   createdAt: string;
+  createdAtIso: string;
 }
 
 export type TimelineEventType =

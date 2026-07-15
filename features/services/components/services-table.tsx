@@ -22,6 +22,8 @@ import {
   TableHead,
   TableCell,
 } from "@/components/ui/table";
+import { TablePagination } from "@/components/ui/table-pagination";
+import { usePersistedPageSize } from "@/lib/hooks/use-persisted-page-size";
 import {
   ServicesToolbar,
   type ServicesSortOrder,
@@ -30,10 +32,24 @@ import { EditServiceModal } from "@/features/services/components/edit-service-mo
 import { DeleteServiceDialog } from "@/features/services/components/delete-service-dialog";
 import type { Environment, Service } from "@/features/services/types/service";
 
+const DEFAULT_PAGE_SIZE = 10;
+
 export function ServicesTable({ services }: { services: Service[] }) {
   const [search, setSearch] = useState("");
   const [environment, setEnvironment] = useState<Environment | "ALL">("ALL");
   const [sort, setSort] = useState<ServicesSortOrder>("NEWEST");
+  const [page, setPage] = useState(1);
+  const [pageSize, setPageSize] = usePersistedPageSize(
+    "signalops_services_page_size",
+    DEFAULT_PAGE_SIZE
+  );
+
+  const withPageReset =
+    <T,>(setter: (value: T) => void) =>
+    (value: T) => {
+      setter(value);
+      setPage(1);
+    };
 
   const filteredServices = useMemo(() => {
     const query = search.trim().toLowerCase();
@@ -57,15 +73,20 @@ export function ServicesTable({ services }: { services: Service[] }) {
       });
   }, [services, search, environment, sort]);
 
+  const totalPages = Math.max(1, Math.ceil(filteredServices.length / pageSize));
+  const currentPage = Math.min(page, totalPages);
+  const startIndex = (currentPage - 1) * pageSize;
+  const pageServices = filteredServices.slice(startIndex, startIndex + pageSize);
+
   return (
     <div className="flex flex-col overflow-hidden rounded-lg border border-border bg-card shadow-sm">
       <ServicesToolbar
         search={search}
-        onSearchChange={setSearch}
+        onSearchChange={withPageReset(setSearch)}
         environment={environment}
-        onEnvironmentChange={setEnvironment}
+        onEnvironmentChange={withPageReset(setEnvironment)}
         sort={sort}
-        onSortChange={setSort}
+        onSortChange={withPageReset(setSort)}
       />
 
       <Table className="min-w-[800px]">
@@ -79,10 +100,10 @@ export function ServicesTable({ services }: { services: Service[] }) {
           </TableRow>
         </TableHeader>
         <TableBody>
-          {filteredServices.map((service) => (
+          {pageServices.map((service) => (
             <ServiceRow key={service.id} service={service} />
           ))}
-          {filteredServices.length === 0 && (
+          {pageServices.length === 0 && (
             <TableRow>
               <TableCell
                 colSpan={5}
@@ -95,26 +116,18 @@ export function ServicesTable({ services }: { services: Service[] }) {
         </TableBody>
       </Table>
 
-      <div className="flex items-center justify-between border-t border-border bg-card p-4">
-        <span className="text-sm text-muted-foreground">
-          Showing {filteredServices.length} of {services.length} services
-        </span>
-        <div className="flex gap-2">
-          <button
-            type="button"
-            disabled
-            className="h-8 rounded border border-border px-3 text-sm text-muted-foreground transition-colors hover:bg-accent disabled:opacity-50"
-          >
-            Previous
-          </button>
-          <button
-            type="button"
-            className="h-8 rounded border border-border px-3 text-sm text-muted-foreground transition-colors hover:bg-accent"
-          >
-            Next
-          </button>
-        </div>
-      </div>
+      <TablePagination
+        page={currentPage}
+        totalPages={totalPages}
+        pageSize={pageSize}
+        onPageChange={setPage}
+        onPageSizeChange={(size) => {
+          setPageSize(size);
+          setPage(1);
+        }}
+        totalItems={filteredServices.length}
+        itemLabel="services"
+      />
     </div>
   );
 }

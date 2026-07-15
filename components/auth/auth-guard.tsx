@@ -3,6 +3,7 @@
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 
+import { getToken } from "@/lib/auth/token";
 import { useToken } from "@/lib/auth/use-token";
 
 export function AuthGuard({ children }: { children: React.ReactNode }) {
@@ -10,7 +11,7 @@ export function AuthGuard({ children }: { children: React.ReactNode }) {
   const token = useToken();
 
   useEffect(() => {
-    if (token === null) {
+    if (getToken() === null) {
       router.replace("/login");
     }
   }, [token, router]);

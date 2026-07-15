@@ -1,11 +1,16 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { ArrowLeft, Check, Search, CheckCircle2 } from "lucide-react";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { ArrowLeft, Check, Search, CheckCircle2, Loader2 } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import {
+  acknowledgeIncident,
+  investigateIncident,
+} from "@/features/incidents/api/incidents-api";
 import type {
   IncidentStatus,
   Severity,
@@ -26,15 +31,25 @@ const statusStyles: Record<IncidentStatus, string> = {
 };
 
 const lifecycleActions = {
-  ACKNOWLEDGE: { label: "Acknowledge", icon: Check },
-  START_INVESTIGATION: { label: "Start investigation", icon: Search },
+  ACKNOWLEDGE: {
+    label: "Acknowledge",
+    pendingLabel: "Acknowledging…",
+    errorMessage: "Unable to acknowledge incident. Please try again.",
+    icon: Check,
+  },
+  START_INVESTIGATION: {
+    label: "Start investigation",
+    pendingLabel: "Starting investigation…",
+    errorMessage: "Unable to start investigation. Please try again.",
+    icon: Search,
+  },
   RESOLVE: { label: "Resolve", icon: CheckCircle2 },
 } as const;
 
 type ActionKey = keyof typeof lifecycleActions;
 
 const actionsByStatus: Record<IncidentStatus, ActionKey[]> = {
-  TRIGGERED: ["ACKNOWLEDGE", "START_INVESTIGATION"],
+  TRIGGERED: ["ACKNOWLEDGE"],
   ACKNOWLEDGED: ["START_INVESTIGATION", "RESOLVE"],
   INVESTIGATING: ["RESOLVE"],
   RESOLVED: [],
@@ -56,7 +71,46 @@ export function IncidentHeader({
   status,
 }: IncidentHeaderProps) {
   const router = useRouter();
+  const queryClient = useQueryClient();
   const actions = actionsByStatus[status];
+
+  const invalidateIncident = () => {
+    queryClient.invalidateQueries({ queryKey: ["incident", id] });
+    queryClient.invalidateQueries({ queryKey: ["incidents"] });
+  };
+
+  const acknowledgeMutation = useMutation({
+    mutationFn: () => acknowledgeIncident(id),
+    onSuccess: invalidateIncident,
+  });
+
+  const investigateMutation = useMutation({
+    mutationFn: () => investigateIncident(id),
+    onSuccess: invalidateIncident,
+  });
+
+  const actionMutations: Partial<
+    Record<ActionKey, typeof acknowledgeMutation>
+  > = {
+    ACKNOWLEDGE: acknowledgeMutation,
+    START_INVESTIGATION: investigateMutation,
+  };
+
+  const runAction = (key: ActionKey) => {
+    // Defensive re-check so a stale render or programmatic call can't fire a
+    // transition the current status doesn't allow, independent of which
+    // buttons happen to be rendered.
+    if (key === "ACKNOWLEDGE" && status !== "TRIGGERED") return;
+    if (key === "START_INVESTIGATION" && status !== "ACKNOWLEDGED") return;
+    if (key === "RESOLVE" && status === "RESOLVED") return;
+
+    const mutation = actionMutations[key];
+    if (mutation) {
+      mutation.mutate();
+    } else {
+      console.log(`${lifecycleActions[key].label} incident`, id);
+    }
+  };
 
   return (
     <div>
@@ -90,22 +144,44 @@ export function IncidentHeader({
         </div>
 
         {actions.length > 0 && (
-          <div className="flex items-center gap-2">
-            {actions.map((key, index) => {
-              const action = lifecycleActions[key];
-              return (
-                <Button
-                  key={key}
-                  type="button"
-                  variant={index === 0 ? "default" : "outline"}
-                  onClick={() => console.log(`${action.label} incident`, id)}
-                  className="gap-2"
-                >
-                  <action.icon className="size-[18px]" />
-                  {action.label}
-                </Button>
-              );
-            })}
+          <div className="flex flex-col items-end gap-2">
+            <div className="flex items-center gap-2">
+              {actions.map((key, index) => {
+                const action = lifecycleActions[key];
+                const mutation = actionMutations[key];
+                const isPending = mutation?.isPending ?? false;
+
+                return (
+                  <Button
+                    key={key}
+                    type="button"
+                    variant={index === 0 ? "default" : "outline"}
+                    disabled={isPending}
+                    onClick={() => runAction(key)}
+                    className="gap-2"
+                  >
+                    {isPending ? (
+                      <Loader2 className="size-[18px] animate-spin" />
+                    ) : (
+                      <action.icon className="size-[18px]" />
+                    )}
+                    {isPending && "pendingLabel" in action
+                      ? action.pendingLabel
+                      : action.label}
+                  </Button>
+                );
+              })}
+            </div>
+            {acknowledgeMutation.isError && (
+              <p className="text-sm text-destructive" role="alert">
+                {lifecycleActions.ACKNOWLEDGE.errorMessage}
+              </p>
+            )}
+            {investigateMutation.isError && (
+              <p className="text-sm text-destructive" role="alert">
+                {lifecycleActions.START_INVESTIGATION.errorMessage}
+              </p>
+            )}
           </div>
         )}
       </div>

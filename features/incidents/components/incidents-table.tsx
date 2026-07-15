@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { ChevronLeft, ChevronRight, MoreVertical } from "lucide-react";
+import { MoreVertical } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
 import {
@@ -20,15 +20,20 @@ import {
   TableHead,
   TableCell,
 } from "@/components/ui/table";
+import { TablePagination } from "@/components/ui/table-pagination";
+import { usePersistedPageSize } from "@/lib/hooks/use-persisted-page-size";
 import { cn } from "@/lib/utils";
-import { IncidentsToolbar } from "@/features/incidents/components/incidents-toolbar";
+import {
+  IncidentsToolbar,
+  type IncidentsSortOrder,
+} from "@/features/incidents/components/incidents-toolbar";
 import type {
   Incident,
   IncidentStatus,
   Severity,
 } from "@/features/incidents/types/incident";
 
-const PAGE_SIZE = 5;
+const DEFAULT_PAGE_SIZE = 5;
 
 const severityStyles: Record<Severity, string> = {
   CRITICAL: "bg-destructive/10 text-destructive",
@@ -50,7 +55,12 @@ export function IncidentsTable({ incidents }: { incidents: Incident[] }) {
   const [severity, setSeverity] = useState<Severity | "ALL">("ALL");
   const [service, setService] = useState<string>("ALL");
   const [source, setSource] = useState<string>("ALL");
+  const [sort, setSort] = useState<IncidentsSortOrder>("NEWEST");
   const [page, setPage] = useState(1);
+  const [pageSize, setPageSize] = usePersistedPageSize(
+    "signalops_incidents_page_size",
+    DEFAULT_PAGE_SIZE
+  );
 
   const withPageReset =
     <T,>(setter: (value: T) => void) =>
@@ -71,37 +81,44 @@ export function IncidentsTable({ incidents }: { incidents: Incident[] }) {
   const filteredIncidents = useMemo(() => {
     const query = search.trim().toLowerCase();
 
-    return incidents.filter((incident) => {
-      const matchesQuery =
-        query.length === 0 ||
-        incident.title.toLowerCase().includes(query) ||
-        incident.displayId.toLowerCase().includes(query);
-      const matchesStatus = status === "ALL" || incident.status === status;
-      const matchesSeverity =
-        severity === "ALL" || incident.severity === severity;
-      const matchesService =
-        service === "ALL" || incident.serviceName === service;
-      const matchesSource = source === "ALL" || incident.source === source;
+    return incidents
+      .filter((incident) => {
+        const matchesQuery =
+          query.length === 0 ||
+          incident.title.toLowerCase().includes(query) ||
+          incident.displayId.toLowerCase().includes(query);
+        const matchesStatus = status === "ALL" || incident.status === status;
+        const matchesSeverity =
+          severity === "ALL" || incident.severity === severity;
+        const matchesService =
+          service === "ALL" || incident.serviceName === service;
+        const matchesSource = source === "ALL" || incident.source === source;
 
-      return (
-        matchesQuery &&
-        matchesStatus &&
-        matchesSeverity &&
-        matchesService &&
-        matchesSource
-      );
-    });
-  }, [incidents, search, status, severity, service, source]);
+        return (
+          matchesQuery &&
+          matchesStatus &&
+          matchesSeverity &&
+          matchesService &&
+          matchesSource
+        );
+      })
+      .sort((a, b) => {
+        const diff =
+          new Date(a.createdAtIso).getTime() -
+          new Date(b.createdAtIso).getTime();
+        return sort === "NEWEST" ? -diff : diff;
+      });
+  }, [incidents, search, status, severity, service, source, sort]);
 
   const totalPages = Math.max(
     1,
-    Math.ceil(filteredIncidents.length / PAGE_SIZE)
+    Math.ceil(filteredIncidents.length / pageSize)
   );
   const currentPage = Math.min(page, totalPages);
-  const startIndex = (currentPage - 1) * PAGE_SIZE;
+  const startIndex = (currentPage - 1) * pageSize;
   const pageIncidents = filteredIncidents.slice(
     startIndex,
-    startIndex + PAGE_SIZE
+    startIndex + pageSize
   );
 
   return (
@@ -117,6 +134,8 @@ export function IncidentsTable({ incidents }: { incidents: Incident[] }) {
         onServiceChange={withPageReset(setService)}
         source={source}
         onSourceChange={withPageReset(setSource)}
+        sort={sort}
+        onSortChange={withPageReset(setSort)}
         services={services}
         sources={sources}
       />
@@ -150,52 +169,18 @@ export function IncidentsTable({ incidents }: { incidents: Incident[] }) {
         </TableBody>
       </Table>
 
-      <div className="flex items-center justify-between border-t border-border bg-card px-4 py-3">
-        <span className="text-sm text-muted-foreground">
-          {filteredIncidents.length === 0
-            ? "Showing 0 incidents"
-            : `Showing ${startIndex + 1} to ${Math.min(
-                startIndex + PAGE_SIZE,
-                filteredIncidents.length
-              )} of ${filteredIncidents.length} incidents`}
-        </span>
-        <div className="flex items-center gap-1">
-          <button
-            type="button"
-            aria-label="Previous page"
-            disabled={currentPage === 1}
-            onClick={() => setPage((p) => Math.max(1, p - 1))}
-            className="rounded border border-border p-1.5 text-muted-foreground transition-colors hover:bg-accent disabled:opacity-50"
-          >
-            <ChevronLeft className="size-[18px]" />
-          </button>
-          {Array.from({ length: totalPages }, (_, i) => i + 1).map((num) => (
-            <button
-              key={num}
-              type="button"
-              onClick={() => setPage(num)}
-              aria-current={num === currentPage ? "page" : undefined}
-              className={cn(
-                "h-8 min-w-8 rounded px-2 text-sm font-medium transition-colors",
-                num === currentPage
-                  ? "bg-primary text-primary-foreground"
-                  : "text-foreground hover:bg-accent"
-              )}
-            >
-              {num}
-            </button>
-          ))}
-          <button
-            type="button"
-            aria-label="Next page"
-            disabled={currentPage === totalPages}
-            onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
-            className="rounded border border-border p-1.5 text-muted-foreground transition-colors hover:bg-accent disabled:opacity-50"
-          >
-            <ChevronRight className="size-[18px]" />
-          </button>
-        </div>
-      </div>
+      <TablePagination
+        page={currentPage}
+        totalPages={totalPages}
+        pageSize={pageSize}
+        onPageChange={setPage}
+        onPageSizeChange={(size) => {
+          setPageSize(size);
+          setPage(1);
+        }}
+        totalItems={filteredIncidents.length}
+        itemLabel="incidents"
+      />
     </div>
   );
 }

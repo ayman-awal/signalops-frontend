@@ -24,6 +24,7 @@ export function mapIncidentResponseToListItem(
     status: response.status,
     source: response.source,
     createdAt: formatRelativeTime(response.createdAt),
+    createdAtIso: response.createdAt,
   };
 }
 

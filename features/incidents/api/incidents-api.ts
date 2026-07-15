@@ -38,3 +38,21 @@ export async function postIncidentComment(
   );
   return response.data;
 }
+
+export async function acknowledgeIncident(
+  id: string
+): Promise<IncidentListItemResponse> {
+  const response = await apiClient.patch<IncidentListItemResponse>(
+    `/api/incidents/${id}/acknowledge`
+  );
+  return response.data;
+}
+
+export async function investigateIncident(
+  id: string
+): Promise<IncidentListItemResponse> {
+  const response = await apiClient.patch<IncidentListItemResponse>(
+    `/api/incidents/${id}/investigate`
+  );
+  return response.data;
+}
