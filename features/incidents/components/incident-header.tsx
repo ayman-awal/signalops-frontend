@@ -10,6 +10,7 @@ import { cn } from "@/lib/utils";
 import {
   acknowledgeIncident,
   investigateIncident,
+  resolveIncident,
 } from "@/features/incidents/api/incidents-api";
 import type {
   IncidentStatus,
@@ -43,14 +44,19 @@ const lifecycleActions = {
     errorMessage: "Unable to start investigation. Please try again.",
     icon: Search,
   },
-  RESOLVE: { label: "Resolve", icon: CheckCircle2 },
+  RESOLVE: {
+    label: "Resolve",
+    pendingLabel: "Resolving…",
+    errorMessage: "Unable to resolve incident. Please try again.",
+    icon: CheckCircle2,
+  },
 } as const;
 
 type ActionKey = keyof typeof lifecycleActions;
 
 const actionsByStatus: Record<IncidentStatus, ActionKey[]> = {
   TRIGGERED: ["ACKNOWLEDGE"],
-  ACKNOWLEDGED: ["START_INVESTIGATION", "RESOLVE"],
+  ACKNOWLEDGED: ["START_INVESTIGATION"],
   INVESTIGATING: ["RESOLVE"],
   RESOLVED: [],
 };
@@ -89,11 +95,17 @@ export function IncidentHeader({
     onSuccess: invalidateIncident,
   });
 
+  const resolveMutation = useMutation({
+    mutationFn: () => resolveIncident(id),
+    onSuccess: invalidateIncident,
+  });
+
   const actionMutations: Partial<
     Record<ActionKey, typeof acknowledgeMutation>
   > = {
     ACKNOWLEDGE: acknowledgeMutation,
     START_INVESTIGATION: investigateMutation,
+    RESOLVE: resolveMutation,
   };
 
   const runAction = (key: ActionKey) => {
@@ -102,7 +114,7 @@ export function IncidentHeader({
     // buttons happen to be rendered.
     if (key === "ACKNOWLEDGE" && status !== "TRIGGERED") return;
     if (key === "START_INVESTIGATION" && status !== "ACKNOWLEDGED") return;
-    if (key === "RESOLVE" && status === "RESOLVED") return;
+    if (key === "RESOLVE" && status !== "INVESTIGATING") return;
 
     const mutation = actionMutations[key];
     if (mutation) {
@@ -180,6 +192,11 @@ export function IncidentHeader({
             {investigateMutation.isError && (
               <p className="text-sm text-destructive" role="alert">
                 {lifecycleActions.START_INVESTIGATION.errorMessage}
+              </p>
+            )}
+            {resolveMutation.isError && (
+              <p className="text-sm text-destructive" role="alert">
+                {lifecycleActions.RESOLVE.errorMessage}
               </p>
             )}
           </div>

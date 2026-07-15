@@ -67,7 +67,7 @@ export function IncidentDetailView({ id }: { id: string }) {
 
         <div className="flex flex-col gap-6 md:col-span-4">
           <IncidentDetailsCard incident={incident} />
-          <IncidentLifecycle status={incident.status} />
+          <IncidentLifecycle incident={incident} />
         </div>
       </div>
     </>

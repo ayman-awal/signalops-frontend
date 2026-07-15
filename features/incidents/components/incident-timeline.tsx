@@ -56,13 +56,28 @@ const eventStyles: Record<
   },
 };
 
+// STATUS_CHANGED events duplicate a more specific event (e.g. ACKNOWLEDGED
+// also gets a STATUS_CHANGED entry) — only render the specific ones.
+const VISIBLE_EVENT_TYPES = new Set<TimelineEventType>([
+  "ALERT_RECEIVED",
+  "INCIDENT_CREATED",
+  "ACKNOWLEDGED",
+  "INVESTIGATION_STARTED",
+  "RESOLVED",
+  "COMMENT_ADDED",
+]);
+
 export function IncidentTimeline({ events }: { events: TimelineEvent[] }) {
+  const visibleEvents = events.filter((event) =>
+    VISIBLE_EVENT_TYPES.has(event.type)
+  );
+
   return (
     <div className="rounded-lg border border-border bg-card p-6 shadow-sm">
       <h3 className="mb-6 font-semibold text-foreground">Timeline</h3>
 
       <div className="relative space-y-8 border-l-2 border-border pl-6">
-        {events.map((event) => {
+        {visibleEvents.map((event) => {
           const style = eventStyles[event.type];
           return (
             <div key={event.id} className="relative">
@@ -75,10 +90,12 @@ export function IncidentTimeline({ events }: { events: TimelineEvent[] }) {
                 <style.icon className={cn("size-[10px]", style.iconClassName)} />
               </div>
               <div className="flex flex-col gap-1">
-                <span className="font-mono text-xs text-muted-foreground">
-                  {event.timestamp}
-                </span>
                 <p className="text-foreground">{event.message}</p>
+                <span className="font-mono text-xs text-muted-foreground">
+                  {event.actorName
+                    ? `by ${event.actorName} · ${event.timestamp}`
+                    : `System · ${event.timestamp}`}
+                </span>
               </div>
             </div>
           );

@@ -56,3 +56,12 @@ export async function investigateIncident(
   );
   return response.data;
 }
+
+export async function resolveIncident(
+  id: string
+): Promise<IncidentListItemResponse> {
+  const response = await apiClient.patch<IncidentListItemResponse>(
+    `/api/incidents/${id}/resolve`
+  );
+  return response.data;
+}

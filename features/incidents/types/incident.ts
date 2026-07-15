@@ -32,6 +32,9 @@ export interface TimelineEvent {
   type: TimelineEventType;
   message: string;
   timestamp: string;
+  actorId: number | null;
+  actorName: string | null;
+  actorEmail: string | null;
 }
 
 export interface IncidentComment {
@@ -62,6 +65,9 @@ export interface IncidentEventResponse {
   eventType: TimelineEventType;
   message: string;
   createdAt: string;
+  actorId: number | null;
+  actorName: string | null;
+  actorEmail: string | null;
 }
 
 export interface IncidentListItemResponse {

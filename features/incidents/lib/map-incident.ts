@@ -53,6 +53,9 @@ export function mapIncidentResponseToDetail(
       type: event.eventType,
       message: event.message,
       timestamp: formatDateTime(event.createdAt),
+      actorId: event.actorId,
+      actorName: event.actorName,
+      actorEmail: event.actorEmail,
     })),
   };
 }

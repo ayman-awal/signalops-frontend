@@ -1,7 +1,11 @@
 import { RefreshCw, Check } from "lucide-react";
 
 import { cn } from "@/lib/utils";
-import type { IncidentStatus } from "@/features/incidents/types/incident";
+import type {
+  IncidentDetail,
+  IncidentStatus,
+  TimelineEventType,
+} from "@/features/incidents/types/incident";
 
 const stages: { key: IncidentStatus; label: string }[] = [
   { key: "TRIGGERED", label: "Triggered" },
@@ -10,7 +14,39 @@ const stages: { key: IncidentStatus; label: string }[] = [
   { key: "RESOLVED", label: "Resolved" },
 ];
 
-export function IncidentLifecycle({ status }: { status: IncidentStatus }) {
+const EVENT_TYPE_BY_STAGE: Partial<Record<IncidentStatus, TimelineEventType>> = {
+  ACKNOWLEDGED: "ACKNOWLEDGED",
+  INVESTIGATING: "INVESTIGATION_STARTED",
+  RESOLVED: "RESOLVED",
+};
+
+function getStageSubtitle(
+  stageKey: IncidentStatus,
+  incident: IncidentDetail
+): string {
+  if (stageKey === "TRIGGERED") {
+    return `System · ${incident.createdAt}`;
+  }
+
+  const eventType = EVENT_TYPE_BY_STAGE[stageKey];
+  const event = incident.timelineEvents.find((item) => item.type === eventType);
+
+  if (event?.actorName) {
+    return `${event.actorName} · ${event.timestamp}`;
+  }
+
+  const fallbackTimestamp =
+    stageKey === "ACKNOWLEDGED"
+      ? incident.acknowledgedAt
+      : stageKey === "INVESTIGATING"
+        ? incident.investigatingAt
+        : incident.resolvedAt;
+
+  return fallbackTimestamp ?? "";
+}
+
+export function IncidentLifecycle({ incident }: { incident: IncidentDetail }) {
+  const { status } = incident;
   const currentIndex = stages.findIndex((stage) => stage.key === status);
   const isFullyResolved = status === "RESOLVED";
 
@@ -27,6 +63,7 @@ export function IncidentLifecycle({ status }: { status: IncidentStatus }) {
         {stages.map((stage, index) => {
           const isComplete = isFullyResolved || index < currentIndex;
           const isCurrent = !isFullyResolved && index === currentIndex;
+          const hasOccurred = isFullyResolved || index <= currentIndex;
 
           return (
             <div key={stage.key} className="relative z-10 flex items-start gap-3 py-2">
@@ -41,16 +78,21 @@ export function IncidentLifecycle({ status }: { status: IncidentStatus }) {
               ) : (
                 <div className="size-6 flex-shrink-0 rounded-full border border-border bg-background" />
               )}
-              <p
-                className={cn(
-                  "pt-0.5 text-sm",
-                  isComplete && "font-medium text-foreground",
-                  isCurrent && "font-bold text-primary",
-                  !isComplete && !isCurrent && "text-muted-foreground"
-                )}
-              >
-                {stage.label}
-              </p>
+              <div className="flex flex-col gap-0.5 pt-0.5">
+                <p
+                  className={cn(
+                    "text-sm",
+                    isComplete && "font-medium text-foreground",
+                    isCurrent && "font-bold text-primary",
+                    !isComplete && !isCurrent && "text-muted-foreground"
+                  )}
+                >
+                  {stage.label}
+                </p>
+                <span className="text-xs text-muted-foreground">
+                  {hasOccurred ? getStageSubtitle(stage.key, incident) : "Pending"}
+                </span>
+              </div>
             </div>
           );
         })}
