@@ -1,12 +1,14 @@
 "use client";
 
+import { formatEnumLabel } from "@/lib/format";
+
 import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useQueryClient } from "@tanstack/react-query";
 import Link from "next/link";
 import { Server, MoreVertical } from "lucide-react";
 
-import { EnvironmentBadge } from "@/features/services/components/environment-badge";
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import {
@@ -163,7 +165,13 @@ function ServiceRow({ service }: { service: Service }) {
           </div>
         </TableCell>
         <TableCell>
-          <EnvironmentBadge environment={service.environment} />
+          <Badge
+            variant={
+              service.environment === "PRODUCTION" ? "outline" : "secondary"
+            }
+          >
+            {formatEnumLabel(service.environment)}
+          </Badge>
         </TableCell>
         <TableCell>
           <span className="block truncate text-muted-foreground">

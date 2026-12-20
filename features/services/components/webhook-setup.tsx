@@ -52,7 +52,9 @@ export function WebhookSetup({ webhookUrl }: { webhookUrl: string }) {
             Endpoint
           </label>
           <div className="flex items-center gap-2">
-            <Badge className="font-mono">POST</Badge>
+            <Badge variant="secondary" className="font-mono">
+              POST
+            </Badge>
             <div className="flex min-w-0 flex-1 items-center justify-between gap-2 rounded-lg border border-input bg-muted/30 py-1 pl-3 pr-1">
               <code className="truncate font-mono text-sm text-foreground">
                 {webhookUrl}

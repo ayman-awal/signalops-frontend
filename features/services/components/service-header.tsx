@@ -1,11 +1,13 @@
 "use client";
 
+import { formatEnumLabel } from "@/lib/format";
+
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { useQueryClient } from "@tanstack/react-query";
 import { ArrowLeft, MoreVertical, Pencil } from "lucide-react";
 
-import { EnvironmentBadge } from "@/features/services/components/environment-badge";
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -40,7 +42,13 @@ export function ServiceHeader({ service }: { service: ServiceDetail }) {
           <h1 className="text-2xl font-semibold tracking-tight text-foreground">
             {service.name}
           </h1>
-          <EnvironmentBadge environment={service.environment} />
+          <Badge
+            variant={
+              service.environment === "PRODUCTION" ? "outline" : "secondary"
+            }
+          >
+            {formatEnumLabel(service.environment)}
+          </Badge>
         </div>
         <p className="text-muted-foreground">{service.description}</p>
       </div>

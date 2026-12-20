@@ -105,13 +105,10 @@ export function WebhookCredentials({
           </div>
         </div>
 
-        <Alert
-          role="note"
-          className="border-amber-200 bg-amber-50 text-amber-900 dark:border-amber-900 dark:bg-amber-950/50 dark:text-amber-200"
-        >
+        <Alert role="note">
           <TriangleAlert />
           <AlertTitle>Store this secret securely.</AlertTitle>
-          <AlertDescription className="text-amber-800 dark:text-amber-300">
+          <AlertDescription>
             It is used to verify signed webhook requests.
           </AlertDescription>
         </Alert>

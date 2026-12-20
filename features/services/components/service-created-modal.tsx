@@ -1,5 +1,7 @@
 "use client";
 
+import { formatEnumLabel } from "@/lib/format";
+
 import { useState } from "react";
 import {
   CheckCircle2,
@@ -10,7 +12,7 @@ import {
   TriangleAlert,
 } from "lucide-react";
 
-import { EnvironmentBadge } from "@/features/services/components/environment-badge";
+import { Badge } from "@/components/ui/badge";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { DialogTitle, DialogDescription } from "@/components/ui/dialog";
@@ -115,7 +117,11 @@ export function ServiceCreatedModal({
             <span className="text-xs font-medium text-muted-foreground">
               Environment
             </span>
-            <EnvironmentBadge environment={environment} />
+            <Badge
+              variant={environment === "PRODUCTION" ? "outline" : "secondary"}
+            >
+              {formatEnumLabel(environment)}
+            </Badge>
           </div>
         </div>
 
@@ -167,13 +173,10 @@ export function ServiceCreatedModal({
           </div>
         </div>
 
-        <Alert
-          role="note"
-          className="border-amber-200 bg-amber-50 text-amber-900 dark:border-amber-900 dark:bg-amber-950/50 dark:text-amber-200"
-        >
+        <Alert role="note">
           <TriangleAlert />
           <AlertTitle>Store this secret securely.</AlertTitle>
-          <AlertDescription className="text-amber-800 dark:text-amber-300">
+          <AlertDescription>
             It is used to verify signed webhook requests from your service.
           </AlertDescription>
         </Alert>
