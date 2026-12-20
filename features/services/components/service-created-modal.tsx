@@ -4,6 +4,7 @@ import { useState } from "react";
 import { CheckCircle2, Copy, Check, Eye, EyeOff, TriangleAlert } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { cn } from "@/lib/utils";
@@ -52,18 +53,20 @@ function CopyIconButton({ value, label }: { value: string; label: string }) {
   };
 
   return (
-    <button
+    <Button
       type="button"
+      variant="outline"
+      size="icon-lg"
       onClick={handleCopy}
       aria-label={copied ? `${label} copied` : label}
-      className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-lg border border-input text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
+      className="text-muted-foreground"
     >
       {copied ? (
         <Check className="size-4 text-emerald-600" />
       ) : (
         <Copy className="size-4" />
       )}
-    </button>
+    </Button>
   );
 }
 
@@ -143,36 +146,34 @@ export function ServiceCreatedModal({
                   ? webhookSecret
                   : "•".repeat(webhookSecret.length)}
               </code>
-              <button
+              <Button
                 type="button"
+                variant="ghost"
+                size="icon-sm"
                 onClick={() => setIsSecretVisible((prev) => !prev)}
                 aria-label={
                   isSecretVisible ? "Hide webhook secret" : "Show webhook secret"
                 }
-                className="flex-shrink-0 text-muted-foreground transition-colors hover:text-foreground"
+                className="text-muted-foreground"
               >
                 {isSecretVisible ? (
                   <EyeOff className="size-4" />
                 ) : (
                   <Eye className="size-4" />
                 )}
-              </button>
+              </Button>
             </FieldBox>
             <CopyIconButton value={webhookSecret} label="Copy webhook secret" />
           </div>
         </div>
 
-        <div className="flex gap-3 rounded-lg border border-orange-200 bg-orange-50 p-4">
-          <TriangleAlert className="mt-0.5 size-4 flex-shrink-0 text-orange-700" />
-          <div className="space-y-1">
-            <p className="text-sm font-semibold text-orange-900">
-              Store this secret securely.
-            </p>
-            <p className="text-sm text-orange-900/70">
-              It is used to verify signed webhook requests from your service.
-            </p>
-          </div>
-        </div>
+        <Alert role="note">
+          <TriangleAlert />
+          <AlertTitle>Store this secret securely.</AlertTitle>
+          <AlertDescription>
+            It is used to verify signed webhook requests from your service.
+          </AlertDescription>
+        </Alert>
       </div>
 
       <div className="flex justify-end gap-3 border-t border-border bg-muted/30 p-4">

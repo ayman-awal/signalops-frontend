@@ -25,16 +25,18 @@ export function ServiceHeader({ service }: { service: ServiceDetail }) {
   const [deleteOpen, setDeleteOpen] = useState(false);
 
   return (
-    <div className="mb-6 flex items-start justify-between gap-4">
+    <div className="mb-6 flex flex-wrap items-start justify-between gap-4">
       <div className="flex flex-col gap-2">
-        <button
+        <Button
           type="button"
+          variant="ghost"
+          size="sm"
           onClick={() => router.back()}
-          className="inline-flex cursor-pointer items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-primary"
+          className="w-fit text-muted-foreground"
         >
           <ArrowLeft className="size-4" />
           Back
-        </button>
+        </Button>
         <div className="flex items-center gap-3">
           <h1 className="text-[32px] font-semibold leading-tight text-foreground">
             {service.name}
@@ -57,7 +59,7 @@ export function ServiceHeader({ service }: { service: ServiceDetail }) {
         <Button
           type="button"
           variant="outline"
-          className="h-9 gap-2"
+          size="lg"
           onClick={() => setEditOpen(true)}
         >
           <Pencil className="size-4" />
@@ -65,7 +67,8 @@ export function ServiceHeader({ service }: { service: ServiceDetail }) {
         </Button>
         <DropdownMenu>
           <DropdownMenuTrigger
-            className="rounded-lg border border-transparent p-2 text-muted-foreground transition-colors hover:bg-accent"
+            render={<Button variant="ghost" size="icon-lg" />}
+            className="text-muted-foreground"
             aria-label="More actions"
           >
             <MoreVertical className="size-[18px]" />

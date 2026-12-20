@@ -3,6 +3,9 @@
 import { useState } from "react";
 import { Copy, Check, Eye, EyeOff, TriangleAlert } from "lucide-react";
 
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useCopyToClipboard } from "@/features/services/lib/use-copy-to-clipboard";
 
 export function WebhookCredentials({
@@ -17,33 +20,37 @@ export function WebhookCredentials({
   const secretCopy = useCopyToClipboard();
 
   return (
-    <section className="rounded-lg border border-border bg-card p-6">
-      <h2 className="mb-4 font-semibold text-foreground">
-        Webhook credentials
-      </h2>
-      <div className="space-y-4">
+    <Card>
+      <CardHeader>
+        <CardTitle>
+          <h2>Webhook credentials</h2>
+        </CardTitle>
+      </CardHeader>
+      <CardContent className="space-y-4">
         <div>
           <label className="mb-1 block text-xs font-semibold uppercase tracking-wider text-muted-foreground">
             Webhook URL
           </label>
-          <div className="flex h-9 items-center rounded-lg border border-input bg-muted/40 px-3">
-            <code className="flex-1 truncate font-mono text-sm text-foreground">
+          <div className="flex h-9 items-center gap-2 rounded-lg border border-input bg-muted/30 pl-3 pr-1">
+            <code className="min-w-0 flex-1 truncate font-mono text-sm text-foreground">
               {webhookUrl}
             </code>
-            <button
+            <Button
               type="button"
+              variant="ghost"
+              size="icon-sm"
               onClick={() => urlCopy.copy(webhookUrl)}
               aria-label={
                 urlCopy.copied ? "Webhook URL copied" : "Copy webhook URL"
               }
-              className="ml-2 flex-shrink-0 text-muted-foreground transition-colors hover:text-primary"
+              className="text-muted-foreground"
             >
               {urlCopy.copied ? (
                 <Check className="size-[18px] text-emerald-600" />
               ) : (
                 <Copy className="size-[18px]" />
               )}
-            </button>
+            </Button>
           </div>
         </div>
 
@@ -51,55 +58,59 @@ export function WebhookCredentials({
           <label className="mb-1 block text-xs font-semibold uppercase tracking-wider text-muted-foreground">
             Webhook secret
           </label>
-          <div className="flex h-9 items-center rounded-lg border border-input bg-muted/40 px-3">
-            <code className="flex-1 truncate font-mono text-sm tracking-widest text-foreground">
+          <div className="flex h-9 items-center gap-2 rounded-lg border border-input bg-muted/30 pl-3 pr-1">
+            <code className="min-w-0 flex-1 truncate font-mono text-sm tracking-widest text-foreground">
               {isSecretVisible
                 ? webhookSecret
                 : "•".repeat(webhookSecret.length)}
             </code>
-            <div className="ml-2 flex flex-shrink-0 items-center gap-2">
-              <button
+            <div className="flex shrink-0 items-center">
+              <Button
                 type="button"
+                variant="ghost"
+                size="icon-sm"
                 onClick={() => setIsSecretVisible((prev) => !prev)}
                 aria-label={
                   isSecretVisible ? "Hide webhook secret" : "Show webhook secret"
                 }
-                className="text-muted-foreground transition-colors hover:text-primary"
+                className="text-muted-foreground"
               >
                 {isSecretVisible ? (
                   <EyeOff className="size-[18px]" />
                 ) : (
                   <Eye className="size-[18px]" />
                 )}
-              </button>
-              <button
+              </Button>
+              <Button
                 type="button"
+                variant="ghost"
+                size="icon-sm"
                 onClick={() => secretCopy.copy(webhookSecret)}
                 aria-label={
                   secretCopy.copied
                     ? "Webhook secret copied"
                     : "Copy webhook secret"
                 }
-                className="text-muted-foreground transition-colors hover:text-primary"
+                className="text-muted-foreground"
               >
                 {secretCopy.copied ? (
                   <Check className="size-[18px] text-emerald-600" />
                 ) : (
                   <Copy className="size-[18px]" />
                 )}
-              </button>
+              </Button>
             </div>
           </div>
         </div>
 
-        <div className="flex gap-3 rounded-lg border border-amber-200 bg-amber-50 p-3">
-          <TriangleAlert className="mt-0.5 size-[18px] flex-shrink-0 text-amber-600" />
-          <p className="text-xs leading-tight text-amber-800">
-            <span className="font-bold">Store this secret securely.</span> It
-            is used to verify signed webhook requests.
-          </p>
-        </div>
-      </div>
-    </section>
+        <Alert role="note">
+          <TriangleAlert />
+          <AlertTitle>Store this secret securely.</AlertTitle>
+          <AlertDescription>
+            It is used to verify signed webhook requests.
+          </AlertDescription>
+        </Alert>
+      </CardContent>
+    </Card>
   );
 }

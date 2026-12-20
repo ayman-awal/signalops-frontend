@@ -1,8 +1,9 @@
 "use client";
 
 import { useMutation } from "@tanstack/react-query";
-import { Loader2 } from "lucide-react";
+import { CircleAlert, Loader2 } from "lucide-react";
 
+import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -57,9 +58,12 @@ export function DeleteServiceDialog({
         </DialogHeader>
 
         {deleteServiceMutation.isError && (
-          <p className="text-sm text-destructive" role="alert">
-            Unable to delete service. Please try again.
-          </p>
+          <Alert variant="destructive">
+            <CircleAlert />
+            <AlertDescription>
+              Unable to delete service. Please try again.
+            </AlertDescription>
+          </Alert>
         )}
 
         <DialogFooter>

@@ -7,6 +7,8 @@ import Link from "next/link";
 import { Server, MoreVertical } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -79,7 +81,7 @@ export function ServicesTable({ services }: { services: Service[] }) {
   const pageServices = filteredServices.slice(startIndex, startIndex + pageSize);
 
   return (
-    <div className="flex flex-col overflow-hidden rounded-lg border border-border bg-card shadow-sm">
+    <Card className="gap-0 py-0">
       <ServicesToolbar
         search={search}
         onSearchChange={withPageReset(setSearch)}
@@ -128,7 +130,7 @@ export function ServicesTable({ services }: { services: Service[] }) {
         totalItems={filteredServices.length}
         itemLabel="services"
       />
-    </div>
+    </Card>
   );
 }
 
@@ -172,7 +174,8 @@ function ServiceRow({ service }: { service: Service }) {
           <div onClick={(event) => event.stopPropagation()}>
             <DropdownMenu>
               <DropdownMenuTrigger
-                className="rounded p-1 text-muted-foreground opacity-0 transition-colors hover:bg-muted focus:opacity-100 group-hover:opacity-100"
+                render={<Button variant="ghost" size="icon-sm" />}
+                className="text-muted-foreground"
                 aria-label={`Actions for ${service.name}`}
               >
                 <MoreVertical className="size-[18px]" />

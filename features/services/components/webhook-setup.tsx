@@ -3,6 +3,14 @@
 import { Copy, Check } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
 import { useCopyToClipboard } from "@/features/services/lib/use-copy-to-clipboard";
 
 const REQUIRED_HEADERS = [
@@ -28,41 +36,45 @@ export function WebhookSetup({ webhookUrl }: { webhookUrl: string }) {
   const payloadCopy = useCopyToClipboard();
 
   return (
-    <section className="rounded-lg border border-border bg-card p-6">
-      <div className="mb-6">
-        <h2 className="font-semibold text-foreground">Webhook setup</h2>
-        <p className="mt-1 text-muted-foreground">
+    <Card>
+      <CardHeader>
+        <CardTitle>
+          <h2>Webhook setup</h2>
+        </CardTitle>
+        <CardDescription>
           Send signed alert payloads to this endpoint.
-        </p>
-      </div>
+        </CardDescription>
+      </CardHeader>
 
-      <div className="space-y-6">
+      <CardContent className="space-y-6">
         <div>
           <label className="mb-2 block text-xs font-semibold uppercase tracking-wider text-muted-foreground">
             Endpoint
           </label>
           <div className="flex items-center gap-2">
-            <Badge className="h-6 rounded px-3 text-[11px] font-bold">
+            <Badge variant="secondary" className="font-mono">
               POST
             </Badge>
-            <div className="flex flex-1 items-center justify-between overflow-hidden rounded-lg border border-input bg-muted/40 px-3 py-2">
+            <div className="flex min-w-0 flex-1 items-center justify-between gap-2 rounded-lg border border-input bg-muted/30 py-1 pl-3 pr-1">
               <code className="truncate font-mono text-sm text-foreground">
                 {webhookUrl}
               </code>
-              <button
+              <Button
                 type="button"
+                variant="ghost"
+                size="icon-sm"
                 onClick={() => endpointCopy.copy(webhookUrl)}
                 aria-label={
                   endpointCopy.copied ? "Endpoint URL copied" : "Copy endpoint URL"
                 }
-                className="ml-2 flex-shrink-0 text-muted-foreground transition-colors hover:text-primary"
+                className="text-muted-foreground"
               >
                 {endpointCopy.copied ? (
                   <Check className="size-[18px] text-emerald-600" />
                 ) : (
                   <Copy className="size-[18px]" />
                 )}
-              </button>
+              </Button>
             </div>
           </div>
         </div>
@@ -89,13 +101,15 @@ export function WebhookSetup({ webhookUrl }: { webhookUrl: string }) {
             <label className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
               Sample JSON payload
             </label>
-            <button
+            <Button
               type="button"
+              variant="ghost"
+              size="sm"
               onClick={() => payloadCopy.copy(SAMPLE_PAYLOAD_TEXT)}
               aria-label={
                 payloadCopy.copied ? "Payload copied" : "Copy payload"
               }
-              className="flex items-center gap-1 text-xs font-semibold text-primary hover:underline"
+              className="text-muted-foreground"
             >
               {payloadCopy.copied ? (
                 <Check className="size-[14px]" />
@@ -103,7 +117,7 @@ export function WebhookSetup({ webhookUrl }: { webhookUrl: string }) {
                 <Copy className="size-[14px]" />
               )}
               {payloadCopy.copied ? "Copied" : "Copy payload"}
-            </button>
+            </Button>
           </div>
           <pre className="overflow-x-auto rounded-lg border border-border bg-muted/30 p-4 font-mono text-xs leading-relaxed text-foreground">
             <span className="text-blue-600">{"{"}</span>
@@ -120,7 +134,7 @@ export function WebhookSetup({ webhookUrl }: { webhookUrl: string }) {
             <span className="text-blue-600">{"}"}</span>
           </pre>
         </div>
-      </div>
-    </section>
+      </CardContent>
+    </Card>
   );
 }

@@ -1,3 +1,4 @@
+import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 
 export function ServiceDetailSkeleton() {
@@ -20,36 +21,42 @@ export function ServiceDetailSkeleton() {
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-[65fr_35fr]">
         <div className="flex flex-col gap-6">
-          <div className="rounded-lg border border-border bg-card p-6">
-            <Skeleton className="mb-4 h-5 w-40" />
-            <div className="grid grid-cols-2 gap-y-6">
-              <div className="space-y-2">
-                <Skeleton className="h-3 w-24" />
-                <Skeleton className="h-4 w-32" />
+          <Card>
+            <CardHeader>
+              <Skeleton className="h-5 w-40" />
+            </CardHeader>
+            <CardContent>
+              <div className="grid grid-cols-2 gap-y-6">
+                <div className="space-y-2">
+                  <Skeleton className="h-3 w-24" />
+                  <Skeleton className="h-4 w-32" />
+                </div>
+                <div className="space-y-2">
+                  <Skeleton className="h-3 w-24" />
+                  <Skeleton className="h-4 w-24" />
+                </div>
+                <div className="col-span-2 space-y-2">
+                  <Skeleton className="h-3 w-24" />
+                  <Skeleton className="h-4 w-full" />
+                </div>
+                <div className="space-y-2">
+                  <Skeleton className="h-3 w-16" />
+                  <Skeleton className="h-4 w-40" />
+                </div>
+                <div className="space-y-2">
+                  <Skeleton className="h-3 w-16" />
+                  <Skeleton className="h-4 w-40" />
+                </div>
               </div>
-              <div className="space-y-2">
-                <Skeleton className="h-3 w-24" />
-                <Skeleton className="h-4 w-24" />
-              </div>
-              <div className="col-span-2 space-y-2">
-                <Skeleton className="h-3 w-24" />
-                <Skeleton className="h-4 w-full" />
-              </div>
-              <div className="space-y-2">
-                <Skeleton className="h-3 w-16" />
-                <Skeleton className="h-4 w-40" />
-              </div>
-              <div className="space-y-2">
-                <Skeleton className="h-3 w-16" />
-                <Skeleton className="h-4 w-40" />
-              </div>
-            </div>
-          </div>
+            </CardContent>
+          </Card>
 
-          <div className="rounded-lg border border-border bg-card p-6">
-            <Skeleton className="mb-1 h-5 w-32" />
-            <Skeleton className="mb-6 h-4 w-64" />
-            <div className="space-y-6">
+          <Card>
+            <CardHeader>
+              <Skeleton className="h-5 w-32" />
+              <Skeleton className="h-4 w-64" />
+            </CardHeader>
+            <CardContent className="space-y-6">
               <div className="space-y-2">
                 <Skeleton className="h-3 w-20" />
                 <Skeleton className="h-9 w-full" />
@@ -62,14 +69,16 @@ export function ServiceDetailSkeleton() {
                 <Skeleton className="h-3 w-32" />
                 <Skeleton className="h-24 w-full" />
               </div>
-            </div>
-          </div>
+            </CardContent>
+          </Card>
         </div>
 
         <div className="flex flex-col gap-6">
-          <div className="rounded-lg border border-border bg-card p-6">
-            <Skeleton className="mb-4 h-5 w-40" />
-            <div className="space-y-4">
+          <Card>
+            <CardHeader>
+              <Skeleton className="h-5 w-40" />
+            </CardHeader>
+            <CardContent className="space-y-4">
               <div className="space-y-2">
                 <Skeleton className="h-3 w-24" />
                 <Skeleton className="h-9 w-full" />
@@ -79,12 +88,14 @@ export function ServiceDetailSkeleton() {
                 <Skeleton className="h-9 w-full" />
               </div>
               <Skeleton className="h-14 w-full" />
-            </div>
-          </div>
+            </CardContent>
+          </Card>
 
-          <div className="rounded-lg border border-border bg-card p-6">
-            <Skeleton className="mb-4 h-5 w-32" />
-            <div className="space-y-4">
+          <Card>
+            <CardHeader>
+              <Skeleton className="h-5 w-32" />
+            </CardHeader>
+            <CardContent className="space-y-4">
               <div className="flex items-center justify-between">
                 <Skeleton className="h-3 w-16" />
                 <Skeleton className="h-4 w-20" />
@@ -97,8 +108,8 @@ export function ServiceDetailSkeleton() {
                 <Skeleton className="h-3 w-16" />
                 <Skeleton className="h-4 w-24" />
               </div>
-            </div>
-          </div>
+            </CardContent>
+          </Card>
         </div>
       </div>
     </>

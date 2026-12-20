@@ -3,9 +3,10 @@
 import { useForm, Controller } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { Loader2, X } from "lucide-react";
+import { CircleAlert, Loader2, X } from "lucide-react";
 
 import { cn } from "@/lib/utils";
+import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -110,15 +111,17 @@ export function EditServiceModal({
                 Update this service&apos;s name, description, and environment.
               </DialogDescription>
             </div>
-            <button
+            <Button
               type="button"
+              variant="ghost"
+              size="icon-sm"
               onClick={closeAndReset}
               disabled={updateServiceMutation.isPending}
               aria-label="Close"
-              className="rounded-full p-1 text-muted-foreground transition-colors hover:bg-accent hover:text-foreground disabled:pointer-events-none disabled:opacity-50"
+              className="text-muted-foreground"
             >
               <X className="size-5" />
-            </button>
+            </Button>
           </div>
 
           <div className="space-y-6 p-6">
@@ -203,9 +206,12 @@ export function EditServiceModal({
             </div>
 
             {updateServiceMutation.isError && (
-              <p className="text-sm text-destructive" role="alert">
-                Unable to update service. Please try again.
-              </p>
+              <Alert variant="destructive">
+                <CircleAlert />
+                <AlertDescription>
+                  Unable to update service. Please try again.
+                </AlertDescription>
+              </Alert>
             )}
           </div>
 
