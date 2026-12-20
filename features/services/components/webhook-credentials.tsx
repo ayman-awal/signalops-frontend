@@ -28,7 +28,7 @@ export function WebhookCredentials({
       </CardHeader>
       <CardContent className="space-y-4">
         <div>
-          <label className="mb-1 block text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+          <label className="mb-1 block text-xs font-medium text-muted-foreground">
             Webhook URL
           </label>
           <div className="flex h-9 items-center gap-2 rounded-lg border border-input bg-muted/30 pl-3 pr-1">
@@ -55,7 +55,7 @@ export function WebhookCredentials({
         </div>
 
         <div>
-          <label className="mb-1 block text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+          <label className="mb-1 block text-xs font-medium text-muted-foreground">
             Webhook secret
           </label>
           <div className="flex h-9 items-center gap-2 rounded-lg border border-input bg-muted/30 pl-3 pr-1">
@@ -71,7 +71,9 @@ export function WebhookCredentials({
                 size="icon-sm"
                 onClick={() => setIsSecretVisible((prev) => !prev)}
                 aria-label={
-                  isSecretVisible ? "Hide webhook secret" : "Show webhook secret"
+                  isSecretVisible
+                    ? "Hide webhook secret"
+                    : "Show webhook secret"
                 }
                 className="text-muted-foreground"
               >

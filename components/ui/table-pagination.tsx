@@ -2,7 +2,7 @@
 
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
-import { cn } from "@/lib/utils";
+import { Button } from "@/components/ui/button";
 import {
   Select,
   SelectContent,
@@ -74,40 +74,40 @@ export function TablePagination({
       </div>
 
       <div className="flex items-center gap-1">
-        <button
+        <Button
           type="button"
+          variant="outline"
+          size="icon-sm"
           aria-label="Previous page"
           disabled={page === 1}
           onClick={() => onPageChange(Math.max(1, page - 1))}
-          className="rounded border border-border p-1.5 text-muted-foreground transition-colors hover:bg-accent disabled:opacity-50"
+          className="text-muted-foreground"
         >
           <ChevronLeft className="size-[18px]" />
-        </button>
+        </Button>
         {Array.from({ length: totalPages }, (_, i) => i + 1).map((num) => (
-          <button
+          <Button
             key={num}
             type="button"
+            variant={num === page ? "secondary" : "ghost"}
+            size="icon-sm"
             onClick={() => onPageChange(num)}
             aria-current={num === page ? "page" : undefined}
-            className={cn(
-              "h-8 min-w-8 rounded px-2 text-sm font-medium transition-colors",
-              num === page
-                ? "bg-primary text-primary-foreground"
-                : "text-foreground hover:bg-accent"
-            )}
           >
             {num}
-          </button>
+          </Button>
         ))}
-        <button
+        <Button
           type="button"
+          variant="outline"
+          size="icon-sm"
           aria-label="Next page"
           disabled={page === totalPages}
           onClick={() => onPageChange(Math.min(totalPages, page + 1))}
-          className="rounded border border-border p-1.5 text-muted-foreground transition-colors hover:bg-accent disabled:opacity-50"
+          className="text-muted-foreground"
         >
           <ChevronRight className="size-[18px]" />
-        </button>
+        </Button>
       </div>
     </div>
   );

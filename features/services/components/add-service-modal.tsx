@@ -1,5 +1,7 @@
 "use client";
 
+import { formatEnumLabel } from "@/lib/format";
+
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { useForm, Controller } from "react-hook-form";
@@ -106,7 +108,7 @@ export function AddServiceModal() {
         showCloseButton={false}
         className={cn(
           "gap-0 p-0",
-          stage === "success" ? "sm:max-w-[600px]" : "sm:max-w-[560px]"
+          stage === "success" ? "sm:max-w-[600px]" : "sm:max-w-[560px]",
         )}
       >
         {stage === "form" ? (
@@ -138,7 +140,7 @@ export function AddServiceModal() {
               <div className="space-y-2">
                 <Label
                   htmlFor="service-name"
-                  className="text-xs font-semibold uppercase tracking-wider text-muted-foreground"
+                  className="text-xs font-medium text-muted-foreground"
                 >
                   Service name
                 </Label>
@@ -165,7 +167,7 @@ export function AddServiceModal() {
               <div className="space-y-2">
                 <Label
                   htmlFor="service-description"
-                  className="text-xs font-semibold uppercase tracking-wider text-muted-foreground"
+                  className="text-xs font-medium text-muted-foreground"
                 >
                   Description
                 </Label>
@@ -187,7 +189,7 @@ export function AddServiceModal() {
               <div className="space-y-2">
                 <Label
                   htmlFor="service-environment"
-                  className="text-xs font-semibold uppercase tracking-wider text-muted-foreground"
+                  className="text-xs font-medium text-muted-foreground"
                 >
                   Environment
                 </Label>
@@ -205,11 +207,15 @@ export function AddServiceModal() {
                         aria-invalid={!!errors.environment}
                         className="w-full data-[size=default]:h-10"
                       >
-                        <SelectValue placeholder="Select environment" />
+                        <SelectValue placeholder="Select environment">
+                          {field.value
+                            ? formatEnumLabel(field.value)
+                            : undefined}
+                        </SelectValue>
                       </SelectTrigger>
                       <SelectContent>
-                        <SelectItem value="PRODUCTION">PRODUCTION</SelectItem>
-                        <SelectItem value="STAGING">STAGING</SelectItem>
+                        <SelectItem value="PRODUCTION">Production</SelectItem>
+                        <SelectItem value="STAGING">Staging</SelectItem>
                       </SelectContent>
                     </Select>
                   )}
@@ -243,11 +249,17 @@ export function AddServiceModal() {
               </Button>
               <Button
                 type="submit"
-                disabled={createServiceMutation.isPending || (isSubmitted && !isValid)}
+                disabled={
+                  createServiceMutation.isPending || (isSubmitted && !isValid)
+                }
                 className="h-9 gap-2"
               >
-                {createServiceMutation.isPending && <Loader2 className="size-4 animate-spin" />}
-                {createServiceMutation.isPending ? "Creating service…" : "Create service"}
+                {createServiceMutation.isPending && (
+                  <Loader2 className="size-4 animate-spin" />
+                )}
+                {createServiceMutation.isPending
+                  ? "Creating service…"
+                  : "Create service"}
               </Button>
             </div>
           </form>

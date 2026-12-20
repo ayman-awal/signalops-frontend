@@ -1,3 +1,4 @@
+import { Card } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 
 const rowSkeletonWidths = ["w-56", "w-64", "w-48", "w-60", "w-40"];
@@ -7,17 +8,17 @@ export function IncidentsListSkeleton() {
     <>
       <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
         {[0, 1, 2].map((index) => (
-          <div key={index} className="rounded-lg border border-border bg-card p-5">
+          <Card key={index} className="p-4 gap-0">
             <div className="mb-2 flex items-start justify-between">
               <Skeleton className="h-3 w-16" />
               <Skeleton className="size-5 rounded-full" />
             </div>
             <Skeleton className="h-8 w-14" />
-          </div>
+          </Card>
         ))}
       </div>
 
-      <div className="overflow-hidden rounded-lg border border-border shadow-sm">
+      <Card className="py-0 gap-0">
         <div className="flex flex-col items-stretch gap-4 border-b border-border bg-card p-4 md:flex-row md:items-center md:justify-between">
           <Skeleton className="h-9 w-full md:w-96" />
           <div className="flex flex-wrap items-center gap-2">
@@ -50,7 +51,7 @@ export function IncidentsListSkeleton() {
           <Skeleton className="h-4 w-32" />
           <Skeleton className="h-8 w-24" />
         </div>
-      </div>
+      </Card>
     </>
   );
 }

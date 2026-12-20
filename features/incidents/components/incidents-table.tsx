@@ -1,11 +1,16 @@
 "use client";
 
+import { formatEnumLabel } from "@/lib/format";
+
+import { Card } from "@/components/ui/card";
+
 import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { MoreVertical } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -59,7 +64,7 @@ export function IncidentsTable({ incidents }: { incidents: Incident[] }) {
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = usePersistedPageSize(
     "signalops_incidents_page_size",
-    DEFAULT_PAGE_SIZE
+    DEFAULT_PAGE_SIZE,
   );
 
   const withPageReset =
@@ -71,11 +76,11 @@ export function IncidentsTable({ incidents }: { incidents: Incident[] }) {
 
   const services = useMemo(
     () => Array.from(new Set(incidents.map((i) => i.serviceName))).sort(),
-    [incidents]
+    [incidents],
   );
   const sources = useMemo(
     () => Array.from(new Set(incidents.map((i) => i.source))).sort(),
-    [incidents]
+    [incidents],
   );
 
   const filteredIncidents = useMemo(() => {
@@ -112,17 +117,17 @@ export function IncidentsTable({ incidents }: { incidents: Incident[] }) {
 
   const totalPages = Math.max(
     1,
-    Math.ceil(filteredIncidents.length / pageSize)
+    Math.ceil(filteredIncidents.length / pageSize),
   );
   const currentPage = Math.min(page, totalPages);
   const startIndex = (currentPage - 1) * pageSize;
   const pageIncidents = filteredIncidents.slice(
     startIndex,
-    startIndex + pageSize
+    startIndex + pageSize,
   );
 
   return (
-    <div className="overflow-hidden rounded-lg border border-border shadow-sm">
+    <Card className="gap-0 py-0">
       <IncidentsToolbar
         search={search}
         onSearchChange={withPageReset(setSearch)}
@@ -181,7 +186,7 @@ export function IncidentsTable({ incidents }: { incidents: Incident[] }) {
         totalItems={filteredIncidents.length}
         itemLabel="incidents"
       />
-    </div>
+    </Card>
   );
 }
 
@@ -207,12 +212,12 @@ function IncidentRow({ incident }: { incident: Incident }) {
       <TableCell className="text-foreground">{incident.serviceName}</TableCell>
       <TableCell>
         <Badge className={cn("border-none", severityStyles[incident.severity])}>
-          {incident.severity}
+          {formatEnumLabel(incident.severity)}
         </Badge>
       </TableCell>
       <TableCell>
         <Badge className={cn("border-none", statusStyles[incident.status])}>
-          {incident.status}
+          {formatEnumLabel(incident.status)}
         </Badge>
       </TableCell>
       <TableCell className="text-muted-foreground">{incident.source}</TableCell>
@@ -223,7 +228,8 @@ function IncidentRow({ incident }: { incident: Incident }) {
         <div onClick={(event) => event.stopPropagation()}>
           <DropdownMenu>
             <DropdownMenuTrigger
-              className="rounded p-1.5 text-muted-foreground opacity-0 transition-colors hover:bg-muted focus:opacity-100 group-hover:opacity-100"
+              render={<Button variant="ghost" size="icon-sm" />}
+              className="text-muted-foreground"
               aria-label={`Actions for ${incident.title}`}
             >
               <MoreVertical className="size-[18px]" />

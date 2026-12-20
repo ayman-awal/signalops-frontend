@@ -1,5 +1,9 @@
 "use client";
 
+import { formatEnumLabel } from "@/lib/format";
+
+import { Card, CardHeader, CardTitle } from "@/components/ui/card";
+
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 
@@ -46,14 +50,16 @@ export function RecentIncidentsTable({
   const router = useRouter();
 
   return (
-    <div className="flex flex-col overflow-hidden rounded-lg border border-border bg-card">
-      <div className="border-b border-border p-4">
-        <h3 className="font-semibold text-foreground">Recent Incidents</h3>
-      </div>
-      <Table>
+    <Card className="gap-0 py-0">
+      <CardHeader className="border-b py-4">
+        <CardTitle>
+          <h2>Recent Incidents</h2>
+        </CardTitle>
+      </CardHeader>
+      <Table className="min-w-[760px]">
         <TableHeader>
           <TableRow>
-            <TableHead>Incident</TableHead>
+            <TableHead className="w-[30%]">Incident</TableHead>
             <TableHead>Service</TableHead>
             <TableHead>Severity</TableHead>
             <TableHead>Status</TableHead>
@@ -69,8 +75,8 @@ export function RecentIncidentsTable({
                   No recent incidents
                 </p>
                 <p className="mt-1 text-sm text-muted-foreground">
-                  Incidents will appear here after verified webhook alerts
-                  are received.
+                  Incidents will appear here after verified webhook alerts are
+                  received.
                 </p>
               </TableCell>
             </TableRow>
@@ -81,7 +87,7 @@ export function RecentIncidentsTable({
                 onClick={() => router.push(`/incidents/${incident.id}`)}
                 className={cn(
                   "cursor-pointer hover:bg-accent",
-                  incident.status === "RESOLVED" && "opacity-75"
+                  incident.status === "RESOLVED" && "opacity-75",
                 )}
               >
                 <TableCell>
@@ -92,7 +98,7 @@ export function RecentIncidentsTable({
                       "font-semibold hover:underline",
                       incident.status === "RESOLVED"
                         ? "text-foreground"
-                        : "text-primary"
+                        : "text-primary",
                     )}
                   >
                     {incident.title}
@@ -101,30 +107,27 @@ export function RecentIncidentsTable({
                     {formatDisplayId(incident.id)}
                   </div>
                 </TableCell>
-                <TableCell className="font-mono text-xs text-muted-foreground">
+                <TableCell className="whitespace-nowrap font-mono text-xs text-muted-foreground">
                   {incident.serviceName}
                 </TableCell>
                 <TableCell>
                   <Badge
                     className={cn(
                       "border-none",
-                      severityStyles[incident.severity]
+                      severityStyles[incident.severity],
                     )}
                   >
-                    {incident.severity}
+                    {formatEnumLabel(incident.severity)}
                   </Badge>
                 </TableCell>
                 <TableCell>
                   <Badge
-                    className={cn(
-                      "border-none",
-                      statusStyles[incident.status]
-                    )}
+                    className={cn("border-none", statusStyles[incident.status])}
                   >
-                    {incident.status}
+                    {formatEnumLabel(incident.status)}
                   </Badge>
                 </TableCell>
-                <TableCell className="text-muted-foreground">
+                <TableCell className="whitespace-nowrap text-muted-foreground">
                   {incident.source}
                 </TableCell>
                 <TableCell className="whitespace-nowrap text-muted-foreground">
@@ -135,6 +138,6 @@ export function RecentIncidentsTable({
           )}
         </TableBody>
       </Table>
-    </div>
+    </Card>
   );
 }

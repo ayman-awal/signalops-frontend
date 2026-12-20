@@ -1,5 +1,7 @@
 "use client";
 
+import { formatEnumLabel } from "@/lib/format";
+
 import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useQueryClient } from "@tanstack/react-query";
@@ -43,7 +45,7 @@ export function ServicesTable({ services }: { services: Service[] }) {
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = usePersistedPageSize(
     "signalops_services_page_size",
-    DEFAULT_PAGE_SIZE
+    DEFAULT_PAGE_SIZE,
   );
 
   const withPageReset =
@@ -78,7 +80,10 @@ export function ServicesTable({ services }: { services: Service[] }) {
   const totalPages = Math.max(1, Math.ceil(filteredServices.length / pageSize));
   const currentPage = Math.min(page, totalPages);
   const startIndex = (currentPage - 1) * pageSize;
-  const pageServices = filteredServices.slice(startIndex, startIndex + pageSize);
+  const pageServices = filteredServices.slice(
+    startIndex,
+    startIndex + pageSize,
+  );
 
   return (
     <Card className="gap-0 py-0">
@@ -160,8 +165,12 @@ function ServiceRow({ service }: { service: Service }) {
           </div>
         </TableCell>
         <TableCell>
-          <Badge variant={service.environment === "PRODUCTION" ? "destructive" : "secondary"}>
-            {service.environment}
+          <Badge
+            variant={
+              service.environment === "PRODUCTION" ? "outline" : "secondary"
+            }
+          >
+            {formatEnumLabel(service.environment)}
           </Badge>
         </TableCell>
         <TableCell>
@@ -169,7 +178,9 @@ function ServiceRow({ service }: { service: Service }) {
             {service.description}
           </span>
         </TableCell>
-        <TableCell className="text-muted-foreground">{service.createdAt}</TableCell>
+        <TableCell className="text-muted-foreground">
+          {service.createdAt}
+        </TableCell>
         <TableCell className="text-right">
           <div onClick={(event) => event.stopPropagation()}>
             <DropdownMenu>

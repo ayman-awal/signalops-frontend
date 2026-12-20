@@ -1,34 +1,21 @@
-import { AuthGuard } from "@/components/auth/auth-guard";
-import { Sidebar } from "@/components/layout/sidebar";
-import { Topbar } from "@/components/layout/topbar";
+import { AppShell } from "@/components/layout/app-shell";
 import { IncidentsView } from "@/features/incidents/components/incidents-view";
 
 export default function IncidentsPage() {
   return (
-    <AuthGuard>
-      <div className="flex min-h-screen">
-        <Sidebar />
-
-        <div className="flex min-h-screen flex-1 flex-col md:ml-60">
-          <Topbar title="Incidents" />
-
-          <main className="flex-1 overflow-auto bg-background p-6 pt-[88px]">
-            <div className="mx-auto max-w-[1440px] space-y-6">
-              <div>
-                <h1 className="text-[32px] font-semibold leading-tight text-foreground">
-                  Incidents
-                </h1>
-                <p className="mt-1 text-muted-foreground">
-                  View and manage operational incidents across monitored
-                  services.
-                </p>
-              </div>
-
-              <IncidentsView />
-            </div>
-          </main>
+    <AppShell title="Incidents">
+      <div className="mx-auto max-w-[1440px] space-y-6">
+        <div>
+          <h1 className="text-2xl font-semibold tracking-tight text-foreground">
+            Incidents
+          </h1>
+          <p className="mt-1 text-sm text-muted-foreground">
+            View and manage operational incidents across monitored services.
+          </p>
         </div>
+
+        <IncidentsView />
       </div>
-    </AuthGuard>
+    </AppShell>
   );
 }

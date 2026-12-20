@@ -1,5 +1,7 @@
 "use client";
 
+import { formatEnumLabel } from "@/lib/format";
+
 import { useForm, Controller } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
@@ -102,7 +104,10 @@ export function EditServiceModal({
 
   return (
     <Dialog open={open} onOpenChange={handleOpenChange}>
-      <DialogContent showCloseButton={false} className="gap-0 p-0 sm:max-w-[560px]">
+      <DialogContent
+        showCloseButton={false}
+        className="gap-0 p-0 sm:max-w-[560px]"
+      >
         <form onSubmit={handleSubmit(onSubmit)} noValidate>
           <div className="flex items-start justify-between border-b border-border p-6">
             <div>
@@ -128,7 +133,7 @@ export function EditServiceModal({
             <div className="space-y-2">
               <Label
                 htmlFor="edit-service-name"
-                className="text-xs font-semibold uppercase tracking-wider text-muted-foreground"
+                className="text-xs font-medium text-muted-foreground"
               >
                 Service name
               </Label>
@@ -150,7 +155,7 @@ export function EditServiceModal({
             <div className="space-y-2">
               <Label
                 htmlFor="edit-service-description"
-                className="text-xs font-semibold uppercase tracking-wider text-muted-foreground"
+                className="text-xs font-medium text-muted-foreground"
               >
                 Description
               </Label>
@@ -171,7 +176,7 @@ export function EditServiceModal({
             <div className="space-y-2">
               <Label
                 htmlFor="edit-service-environment"
-                className="text-xs font-semibold uppercase tracking-wider text-muted-foreground"
+                className="text-xs font-medium text-muted-foreground"
               >
                 Environment
               </Label>
@@ -189,11 +194,13 @@ export function EditServiceModal({
                       aria-invalid={!!errors.environment}
                       className="w-full data-[size=default]:h-10"
                     >
-                      <SelectValue placeholder="Select environment" />
+                      <SelectValue placeholder="Select environment">
+                        {field.value ? formatEnumLabel(field.value) : undefined}
+                      </SelectValue>
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="PRODUCTION">PRODUCTION</SelectItem>
-                      <SelectItem value="STAGING">STAGING</SelectItem>
+                      <SelectItem value="PRODUCTION">Production</SelectItem>
+                      <SelectItem value="STAGING">Staging</SelectItem>
                     </SelectContent>
                   </Select>
                 )}

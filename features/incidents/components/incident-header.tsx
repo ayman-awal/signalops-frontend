@@ -1,5 +1,7 @@
 "use client";
 
+import { formatEnumLabel } from "@/lib/format";
+
 import { useRouter } from "next/navigation";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { ArrowLeft, Check, Search, CheckCircle2, Loader2 } from "lucide-react";
@@ -126,19 +128,21 @@ export function IncidentHeader({
 
   return (
     <div>
-      <button
+      <Button
         type="button"
+        variant="ghost"
+        size="sm"
         onClick={() => router.back()}
-        className="mb-4 inline-flex cursor-pointer items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-primary"
+        className="mb-4 text-muted-foreground"
       >
         <ArrowLeft className="size-4" />
         Back
-      </button>
+      </Button>
 
       <div className="flex flex-col justify-between gap-4 md:flex-row md:items-start">
         <div>
           <div className="mb-2 flex flex-wrap items-center gap-3">
-            <h1 className="text-[32px] font-semibold leading-tight text-foreground">
+            <h1 className="text-2xl font-semibold tracking-tight text-foreground">
               {title}
             </h1>
             <span className="rounded border border-border bg-muted px-2 py-1 font-mono text-xs text-muted-foreground">
@@ -147,10 +151,10 @@ export function IncidentHeader({
           </div>
           <div className="flex items-center gap-2">
             <Badge className={cn("border-none", severityStyles[severity])}>
-              {severity}
+              {formatEnumLabel(severity)}
             </Badge>
             <Badge className={cn("border-none", statusStyles[status])}>
-              {status}
+              {formatEnumLabel(status)}
             </Badge>
           </div>
         </div>

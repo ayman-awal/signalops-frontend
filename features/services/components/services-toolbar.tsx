@@ -1,5 +1,7 @@
 "use client";
 
+import { formatEnumLabel } from "@/lib/format";
+
 import { Search } from "lucide-react";
 
 import { Input } from "@/components/ui/input";
@@ -59,7 +61,11 @@ export function ServicesToolbar({
             id="environment-filter"
             className="w-full data-[size=default]:h-9 sm:w-48"
           >
-            <SelectValue placeholder="All environments" />
+            <SelectValue>
+              {environment === "ALL"
+                ? "All environments"
+                : formatEnumLabel(environment)}
+            </SelectValue>
           </SelectTrigger>
           <SelectContent>
             <SelectItem value="ALL">All environments</SelectItem>
@@ -79,7 +85,9 @@ export function ServicesToolbar({
             id="created-sort"
             className="w-full data-[size=default]:h-9 sm:w-48"
           >
-            <SelectValue placeholder="Sort by created" />
+            <SelectValue>
+              {sort === "NEWEST" ? "Newest first" : "Oldest first"}
+            </SelectValue>
           </SelectTrigger>
           <SelectContent>
             <SelectItem value="NEWEST">Newest first</SelectItem>

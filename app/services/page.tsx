@@ -1,38 +1,25 @@
-import { AuthGuard } from "@/components/auth/auth-guard";
-import { Sidebar } from "@/components/layout/sidebar";
-import { Topbar } from "@/components/layout/topbar";
+import { AppShell } from "@/components/layout/app-shell";
 import { AddServiceModal } from "@/features/services/components/add-service-modal";
 import { ServicesView } from "@/features/services/components/services-view";
 
 export default function ServicesPage() {
   return (
-    <AuthGuard>
-      <div className="flex min-h-screen">
-        <Sidebar />
-
-        <div className="flex min-h-screen flex-1 flex-col md:ml-60">
-          <Topbar title="Services" />
-
-          <main className="flex-1 overflow-auto bg-background p-6 pt-[88px]">
-            <div className="mx-auto max-w-[1440px] space-y-6">
-              <div className="flex flex-col items-start justify-between gap-4 md:flex-row md:items-center">
-                <div>
-                  <h1 className="text-[32px] font-semibold leading-tight text-foreground">
-                    Monitored Services
-                  </h1>
-                  <p className="mt-1 text-muted-foreground">
-                    Manage applications and systems that send alerts to
-                    SignalOps.
-                  </p>
-                </div>
-                <AddServiceModal />
-              </div>
-
-              <ServicesView />
-            </div>
-          </main>
+    <AppShell title="Services">
+      <div className="mx-auto max-w-[1440px] space-y-6">
+        <div className="flex flex-col items-start justify-between gap-4 md:flex-row md:items-center">
+          <div>
+            <h1 className="text-2xl font-semibold tracking-tight text-foreground">
+              Monitored Services
+            </h1>
+            <p className="mt-1 text-sm text-muted-foreground">
+              Manage applications and systems that send alerts to SignalOps.
+            </p>
+          </div>
+          <AddServiceModal />
         </div>
+
+        <ServicesView />
       </div>
-    </AuthGuard>
+    </AppShell>
   );
 }

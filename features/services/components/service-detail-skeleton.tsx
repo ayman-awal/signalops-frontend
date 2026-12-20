@@ -20,7 +20,7 @@ export function ServiceDetailSkeleton() {
       </div>
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-[65fr_35fr]">
-        <div className="flex flex-col gap-6">
+        <div className="flex min-w-0 flex-col gap-6">
           <Card>
             <CardHeader>
               <Skeleton className="h-5 w-40" />
@@ -73,7 +73,7 @@ export function ServiceDetailSkeleton() {
           </Card>
         </div>
 
-        <div className="flex flex-col gap-6">
+        <div className="flex min-w-0 flex-col gap-6">
           <Card>
             <CardHeader>
               <Skeleton className="h-5 w-40" />

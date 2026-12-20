@@ -1,7 +1,16 @@
 "use client";
 
+import { formatEnumLabel } from "@/lib/format";
+
 import { useState } from "react";
-import { CheckCircle2, Copy, Check, Eye, EyeOff, TriangleAlert } from "lucide-react";
+import {
+  CheckCircle2,
+  Copy,
+  Check,
+  Eye,
+  EyeOff,
+  TriangleAlert,
+} from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
@@ -30,7 +39,7 @@ function FieldBox({
     <div
       className={cn(
         "flex h-9 flex-1 items-center justify-between gap-2 rounded-lg border border-input bg-transparent px-3",
-        className
+        className,
       )}
     >
       {children}
@@ -86,7 +95,7 @@ export function ServiceCreatedModal({
         <div className="mb-4 flex size-12 items-center justify-center rounded-full bg-primary/10">
           <CheckCircle2 className="size-8 text-primary" />
         </div>
-        <DialogTitle className="text-[32px] font-semibold leading-tight">
+        <DialogTitle className="text-2xl font-semibold tracking-tight">
           Service created
         </DialogTitle>
         <DialogDescription className="mt-1">
@@ -97,7 +106,7 @@ export function ServiceCreatedModal({
       <div className="space-y-6 px-6 pb-6">
         <div className="flex items-center justify-between rounded-lg bg-muted/30 p-3">
           <div className="flex flex-col gap-0.5">
-            <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+            <span className="text-xs font-medium text-muted-foreground">
               Service name
             </span>
             <span className="text-sm font-semibold text-foreground">
@@ -105,24 +114,19 @@ export function ServiceCreatedModal({
             </span>
           </div>
           <div className="flex flex-col items-end gap-0.5">
-            <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+            <span className="text-xs font-medium text-muted-foreground">
               Environment
             </span>
             <Badge
-              className={cn(
-                "border-none",
-                environment === "PRODUCTION"
-                  ? "bg-destructive/10 text-destructive"
-                  : "bg-muted text-muted-foreground"
-              )}
+              variant={environment === "PRODUCTION" ? "outline" : "secondary"}
             >
-              {environment}
+              {formatEnumLabel(environment)}
             </Badge>
           </div>
         </div>
 
         <div className="space-y-2">
-          <label className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+          <label className="text-xs font-medium text-muted-foreground">
             Webhook URL
           </label>
           <div className="flex gap-2">
@@ -136,7 +140,7 @@ export function ServiceCreatedModal({
         </div>
 
         <div className="space-y-2">
-          <label className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+          <label className="text-xs font-medium text-muted-foreground">
             Webhook secret
           </label>
           <div className="flex gap-2">
@@ -152,7 +156,9 @@ export function ServiceCreatedModal({
                 size="icon-sm"
                 onClick={() => setIsSecretVisible((prev) => !prev)}
                 aria-label={
-                  isSecretVisible ? "Hide webhook secret" : "Show webhook secret"
+                  isSecretVisible
+                    ? "Hide webhook secret"
+                    : "Show webhook secret"
                 }
                 className="text-muted-foreground"
               >

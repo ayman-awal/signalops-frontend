@@ -1,3 +1,4 @@
+import { Card } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import {
   Table,
@@ -29,15 +30,15 @@ export function DashboardSkeleton() {
     <>
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
         {metricSkeletonWidths.map((widths, index) => (
-          <div key={index} className="rounded-lg border border-border bg-card p-4">
+          <Card key={index} className="p-4 gap-0">
             <Skeleton className={`mb-4 h-4 ${widths.label}`} />
             <Skeleton className={`h-8 ${widths.value}`} />
-          </div>
+          </Card>
         ))}
       </div>
 
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[65fr_35fr]">
-        <section className="overflow-hidden rounded-lg border border-border bg-card">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,3fr)_minmax(280px,1fr)]">
+        <Card className="py-0 gap-0">
           <div className="flex items-center justify-between border-b border-border px-4 py-4">
             <h3 className="font-semibold text-foreground">Recent Incidents</h3>
             <Skeleton className="h-4 w-20" />
@@ -70,10 +71,10 @@ export function DashboardSkeleton() {
               ))}
             </TableBody>
           </Table>
-        </section>
+        </Card>
 
-        <div className="flex flex-col gap-6">
-          <section className="space-y-6 rounded-lg border border-border bg-card p-6">
+        <div className="flex min-w-0 flex-col gap-6">
+          <Card className="space-y-6 p-4 gap-0">
             <h3 className="font-semibold text-foreground">
               Severity Distribution
             </h3>
@@ -90,14 +91,14 @@ export function DashboardSkeleton() {
                 </div>
               ))}
             </div>
-          </section>
+          </Card>
 
-          <div className="flex w-full items-center justify-between rounded-lg border border-border bg-card p-4">
+          <Card className="flex w-full items-center justify-between p-4 gap-0">
             <div className="flex w-full flex-col gap-2">
               <Skeleton className="h-4 w-32" />
               <Skeleton className="h-6 w-16" />
             </div>
-          </div>
+          </Card>
         </div>
       </div>
     </>

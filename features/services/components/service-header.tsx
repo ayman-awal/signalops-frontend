@@ -1,5 +1,7 @@
 "use client";
 
+import { formatEnumLabel } from "@/lib/format";
+
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { useQueryClient } from "@tanstack/react-query";
@@ -13,7 +15,6 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { cn } from "@/lib/utils";
 import { EditServiceModal } from "@/features/services/components/edit-service-modal";
 import { DeleteServiceDialog } from "@/features/services/components/delete-service-dialog";
 import type { ServiceDetail } from "@/features/services/types/service";
@@ -38,18 +39,15 @@ export function ServiceHeader({ service }: { service: ServiceDetail }) {
           Back
         </Button>
         <div className="flex items-center gap-3">
-          <h1 className="text-[32px] font-semibold leading-tight text-foreground">
+          <h1 className="text-2xl font-semibold tracking-tight text-foreground">
             {service.name}
           </h1>
           <Badge
-            className={cn(
-              "border-none",
-              service.environment === "PRODUCTION"
-                ? "bg-destructive/10 text-destructive"
-                : "bg-muted text-muted-foreground"
-            )}
+            variant={
+              service.environment === "PRODUCTION" ? "outline" : "secondary"
+            }
           >
-            {service.environment}
+            {formatEnumLabel(service.environment)}
           </Badge>
         </div>
         <p className="text-muted-foreground">{service.description}</p>

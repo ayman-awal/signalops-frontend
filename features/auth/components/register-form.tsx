@@ -6,6 +6,8 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation } from "@tanstack/react-query";
 
 import { Button } from "@/components/ui/button";
+import { Alert, AlertDescription } from "@/components/ui/alert";
+import { CircleAlert } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import {
@@ -57,7 +59,7 @@ export function RegisterForm() {
       <div className="space-y-2">
         <Label
           htmlFor="fullName"
-          className="text-xs font-semibold uppercase tracking-wider text-muted-foreground"
+          className="text-xs font-medium text-muted-foreground"
         >
           Full name
         </Label>
@@ -77,7 +79,7 @@ export function RegisterForm() {
       <div className="space-y-2">
         <Label
           htmlFor="email"
-          className="text-xs font-semibold uppercase tracking-wider text-muted-foreground"
+          className="text-xs font-medium text-muted-foreground"
         >
           Email address
         </Label>
@@ -98,7 +100,7 @@ export function RegisterForm() {
         <div className="space-y-2">
           <Label
             htmlFor="password"
-            className="text-xs font-semibold uppercase tracking-wider text-muted-foreground"
+            className="text-xs font-medium text-muted-foreground"
           >
             Password
           </Label>
@@ -111,14 +113,16 @@ export function RegisterForm() {
             {...register("password")}
           />
           {errors.password && (
-            <p className="text-xs text-destructive">{errors.password.message}</p>
+            <p className="text-xs text-destructive">
+              {errors.password.message}
+            </p>
           )}
         </div>
 
         <div className="space-y-2">
           <Label
             htmlFor="confirmPassword"
-            className="text-xs font-semibold uppercase tracking-wider text-muted-foreground"
+            className="text-xs font-medium text-muted-foreground"
           >
             Confirm password
           </Label>
@@ -139,9 +143,12 @@ export function RegisterForm() {
       </div>
 
       {registerMutation.isError && (
-        <p className="text-sm text-destructive" role="alert">
-          Unable to create your account. Please try again.
-        </p>
+        <Alert variant="destructive">
+          <CircleAlert />
+          <AlertDescription>
+            Unable to create your account. Please try again.
+          </AlertDescription>
+        </Alert>
       )}
 
       <div className="pt-2">

@@ -1,20 +1,26 @@
 import { CheckCircle2 } from "lucide-react";
+import { Card, CardContent } from "@/components/ui/card";
 
 export function ResolvedSummary({ count }: { count: number }) {
   return (
-    <div className="flex w-full items-center justify-between rounded-lg border border-border bg-card p-4">
-      <div className="flex flex-col gap-1">
-        <div className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
-          Resolved incidents
+    <Card>
+      <CardContent className="flex items-center justify-between gap-4">
+        <div>
+          <p className="text-sm font-medium">Resolved incidents</p>
+          <div className="mt-2 flex items-baseline gap-2">
+            <span className="text-2xl font-semibold tracking-tight tabular-nums">
+              {count}
+            </span>
+            <span className="text-xs text-muted-foreground">
+              Total incidents resolved
+            </span>
+          </div>
         </div>
-        <div className="flex items-baseline gap-2">
-          <span className="text-xl font-bold text-foreground">{count}</span>
-          <span className="text-[11px] text-muted-foreground">
-            Total incidents resolved
-          </span>
-        </div>
-      </div>
-      <CheckCircle2 className="size-5 text-primary opacity-60" />
-    </div>
+        <CheckCircle2
+          className="size-4 shrink-0 text-muted-foreground"
+          aria-hidden="true"
+        />
+      </CardContent>
+    </Card>
   );
 }

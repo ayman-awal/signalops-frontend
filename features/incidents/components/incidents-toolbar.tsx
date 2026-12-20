@@ -1,5 +1,7 @@
 "use client";
 
+import { formatEnumLabel } from "@/lib/format";
+
 import { Search } from "lucide-react";
 
 import { Input } from "@/components/ui/input";
@@ -53,8 +55,8 @@ export function IncidentsToolbar({
   sources,
 }: IncidentsToolbarProps) {
   return (
-    <div className="flex flex-col items-stretch gap-4 rounded-t-lg border border-border bg-card p-4 md:flex-row md:items-center md:justify-between">
-      <div className="relative w-full md:w-96">
+    <div className="flex flex-col items-stretch gap-3 border-b border-border bg-card p-4">
+      <div className="relative w-full max-w-md">
         <Search className="pointer-events-none absolute left-3 top-1/2 size-[18px] -translate-y-1/2 text-muted-foreground" />
         <Input
           type="text"
@@ -77,7 +79,9 @@ export function IncidentsToolbar({
           }
         >
           <SelectTrigger id="status-filter" className={triggerClassName}>
-            <SelectValue placeholder="All statuses" />
+            <SelectValue>
+              {status === "ALL" ? "All statuses" : formatEnumLabel(status)}
+            </SelectValue>
           </SelectTrigger>
           <SelectContent>
             <SelectItem value="ALL">All statuses</SelectItem>
@@ -96,7 +100,11 @@ export function IncidentsToolbar({
           onValueChange={(value) => onSeverityChange(value as Severity | "ALL")}
         >
           <SelectTrigger id="severity-filter" className={triggerClassName}>
-            <SelectValue placeholder="All severities" />
+            <SelectValue>
+              {severity === "ALL"
+                ? "All severities"
+                : formatEnumLabel(severity)}
+            </SelectValue>
           </SelectTrigger>
           <SelectContent>
             <SelectItem value="ALL">All severities</SelectItem>
@@ -115,7 +123,9 @@ export function IncidentsToolbar({
           onValueChange={(value) => onServiceChange(value ?? "ALL")}
         >
           <SelectTrigger id="service-filter" className={triggerClassName}>
-            <SelectValue placeholder="All services" />
+            <SelectValue>
+              {service === "ALL" ? "All services" : service}
+            </SelectValue>
           </SelectTrigger>
           <SelectContent>
             <SelectItem value="ALL">All services</SelectItem>
@@ -135,7 +145,9 @@ export function IncidentsToolbar({
           onValueChange={(value) => onSourceChange(value ?? "ALL")}
         >
           <SelectTrigger id="source-filter" className={triggerClassName}>
-            <SelectValue placeholder="All sources" />
+            <SelectValue>
+              {source === "ALL" ? "All sources" : source}
+            </SelectValue>
           </SelectTrigger>
           <SelectContent>
             <SelectItem value="ALL">All sources</SelectItem>
@@ -155,7 +167,9 @@ export function IncidentsToolbar({
           onValueChange={(value) => onSortChange(value as IncidentsSortOrder)}
         >
           <SelectTrigger id="created-sort" className={triggerClassName}>
-            <SelectValue placeholder="Sort by created" />
+            <SelectValue>
+              {sort === "NEWEST" ? "Newest first" : "Oldest first"}
+            </SelectValue>
           </SelectTrigger>
           <SelectContent>
             <SelectItem value="NEWEST">Newest first</SelectItem>

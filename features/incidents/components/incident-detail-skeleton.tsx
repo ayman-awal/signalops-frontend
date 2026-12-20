@@ -1,3 +1,4 @@
+import { Card } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 
 export function IncidentDetailSkeleton() {
@@ -15,8 +16,8 @@ export function IncidentDetailSkeleton() {
       </div>
 
       <div className="grid grid-cols-1 gap-6 md:grid-cols-12">
-        <div className="flex flex-col gap-6 md:col-span-8">
-          <div className="rounded-lg border border-border bg-card p-6">
+        <div className="flex min-w-0 flex-col gap-6 md:col-span-8">
+          <Card className="p-4 gap-0">
             <Skeleton className="mb-4 h-5 w-32" />
             <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
               <div className="space-y-2">
@@ -28,9 +29,9 @@ export function IncidentDetailSkeleton() {
                 <Skeleton className="h-7 w-32" />
               </div>
             </div>
-          </div>
+          </Card>
 
-          <div className="rounded-lg border border-border bg-card p-6">
+          <Card className="p-4 gap-0">
             <Skeleton className="mb-6 h-5 w-24" />
             <div className="space-y-6">
               {[0, 1, 2, 3].map((index) => (
@@ -40,11 +41,11 @@ export function IncidentDetailSkeleton() {
                 </div>
               ))}
             </div>
-          </div>
+          </Card>
         </div>
 
-        <div className="flex flex-col gap-6 md:col-span-4">
-          <div className="rounded-lg border border-border bg-card p-5">
+        <div className="flex min-w-0 flex-col gap-6 md:col-span-4">
+          <Card className="p-4 gap-0">
             <Skeleton className="mb-4 h-5 w-20" />
             <div className="space-y-3">
               {[0, 1, 2, 3, 4].map((index) => (
@@ -54,9 +55,9 @@ export function IncidentDetailSkeleton() {
                 </div>
               ))}
             </div>
-          </div>
+          </Card>
 
-          <div className="rounded-lg border border-border bg-card p-5">
+          <Card className="p-4 gap-0">
             <Skeleton className="mb-4 h-5 w-24" />
             <div className="space-y-4">
               {[0, 1, 2, 3].map((index) => (
@@ -66,7 +67,7 @@ export function IncidentDetailSkeleton() {
                 </div>
               ))}
             </div>
-          </div>
+          </Card>
         </div>
       </div>
     </>

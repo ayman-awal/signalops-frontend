@@ -5,12 +5,16 @@ import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation } from "@tanstack/react-query";
-import { Mail, Lock, Eye, EyeOff } from "lucide-react";
+import { Mail, Lock, Eye, EyeOff, CircleAlert } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
+import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { loginSchema, type LoginFormValues } from "@/features/auth/schemas/login-schema";
+import {
+  loginSchema,
+  type LoginFormValues,
+} from "@/features/auth/schemas/login-schema";
 import { loginUser } from "@/features/auth/api/auth-api";
 import { setToken, setStoredUser } from "@/lib/auth/token";
 
@@ -43,10 +47,7 @@ export function LoginForm() {
   return (
     <form className="space-y-6" onSubmit={handleSubmit(onSubmit)} noValidate>
       <div className="space-y-2">
-        <Label
-          htmlFor="email"
-          className="text-xs font-semibold uppercase tracking-wider text-foreground"
-        >
+        <Label htmlFor="email" className="text-xs font-medium text-foreground">
           Email address
         </Label>
         <div className="relative">
@@ -70,7 +71,7 @@ export function LoginForm() {
       <div className="space-y-2">
         <Label
           htmlFor="password"
-          className="text-xs font-semibold uppercase tracking-wider text-foreground"
+          className="text-xs font-medium text-foreground"
         >
           Password
         </Label>
@@ -86,10 +87,12 @@ export function LoginForm() {
             aria-invalid={!!errors.password}
             {...register("password")}
           />
-          <button
+          <Button
             type="button"
+            variant="ghost"
+            size="icon-sm"
             onClick={() => setShowPassword((prev) => !prev)}
-            className="absolute inset-y-0 right-0 flex items-center pr-3 text-muted-foreground hover:text-foreground focus:outline-none"
+            className="absolute right-1.5 top-1/2 -translate-y-1/2 text-muted-foreground"
             aria-label={showPassword ? "Hide password" : "Show password"}
           >
             {showPassword ? (
@@ -97,7 +100,7 @@ export function LoginForm() {
             ) : (
               <Eye className="size-[18px]" />
             )}
-          </button>
+          </Button>
         </div>
         {errors.password && (
           <p className="text-xs text-destructive">{errors.password.message}</p>
@@ -105,15 +108,16 @@ export function LoginForm() {
       </div>
 
       {loginMutation.isError && (
-        <p className="text-sm text-destructive" role="alert">
-          Invalid email or password.
-        </p>
+        <Alert variant="destructive">
+          <CircleAlert />
+          <AlertDescription>Invalid email or password.</AlertDescription>
+        </Alert>
       )}
 
       <Button
         type="submit"
         disabled={loginMutation.isPending}
-        className="w-full"
+        className="h-9 w-full"
       >
         {loginMutation.isPending ? "Signing in…" : "Sign in"}
       </Button>

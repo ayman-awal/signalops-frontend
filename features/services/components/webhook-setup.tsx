@@ -28,7 +28,7 @@ const SAMPLE_PAYLOAD_FIELDS: [string, string][] = [
 const SAMPLE_PAYLOAD_TEXT = JSON.stringify(
   Object.fromEntries(SAMPLE_PAYLOAD_FIELDS),
   null,
-  2
+  2,
 );
 
 export function WebhookSetup({ webhookUrl }: { webhookUrl: string }) {
@@ -48,7 +48,7 @@ export function WebhookSetup({ webhookUrl }: { webhookUrl: string }) {
 
       <CardContent className="space-y-6">
         <div>
-          <label className="mb-2 block text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+          <label className="mb-2 block text-xs font-medium text-muted-foreground">
             Endpoint
           </label>
           <div className="flex items-center gap-2">
@@ -65,7 +65,9 @@ export function WebhookSetup({ webhookUrl }: { webhookUrl: string }) {
                 size="icon-sm"
                 onClick={() => endpointCopy.copy(webhookUrl)}
                 aria-label={
-                  endpointCopy.copied ? "Endpoint URL copied" : "Copy endpoint URL"
+                  endpointCopy.copied
+                    ? "Endpoint URL copied"
+                    : "Copy endpoint URL"
                 }
                 className="text-muted-foreground"
               >
@@ -80,7 +82,7 @@ export function WebhookSetup({ webhookUrl }: { webhookUrl: string }) {
         </div>
 
         <div>
-          <label className="mb-2 block text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+          <label className="mb-2 block text-xs font-medium text-muted-foreground">
             Required headers
           </label>
           <div className="space-y-2 rounded-lg border border-border bg-background p-3">
@@ -98,7 +100,7 @@ export function WebhookSetup({ webhookUrl }: { webhookUrl: string }) {
 
         <div>
           <div className="mb-2 flex items-center justify-between">
-            <label className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+            <label className="text-xs font-medium text-muted-foreground">
               Sample JSON payload
             </label>
             <Button
