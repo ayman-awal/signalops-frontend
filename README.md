@@ -1,5 +1,7 @@
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
+To send a signed test alert, open a service and select **Test webhook**, or visit `/services/<id>/test`. See [the testing guide](docs/webhook-testing.md).
+
 ## Getting Started
 
 First, run the development server:

@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Bell, Menu } from "lucide-react";
+import { ChevronRight, Menu } from "lucide-react";
+import { NotificationMenu } from "@/features/notifications/components/notification-menu";
 
 import { navItems } from "@/components/layout/navigation";
 import { ProfileMenu } from "@/components/layout/profile-menu";
@@ -18,7 +19,7 @@ export function Topbar({ title }: { title: string }) {
   const pathname = usePathname();
 
   return (
-    <header className="fixed inset-x-0 top-0 z-40 flex h-16 items-center justify-between border-b border-border bg-card px-4 md:left-60 md:px-6">
+    <header className="fixed inset-x-0 top-0 z-40 flex h-16 items-center justify-between border-b border-border bg-card px-4 md:left-60 md:px-8">
       <div className="flex items-center gap-3">
         <DropdownMenu>
           <DropdownMenuTrigger
@@ -43,20 +44,19 @@ export function Topbar({ title }: { title: string }) {
             ))}
           </DropdownMenuContent>
         </DropdownMenu>
-        <span className="text-sm font-medium text-muted-foreground">
-          {title}
-        </span>
+        <div className="flex items-center gap-2.5 text-sm">
+          <span className="hidden text-muted-foreground sm:inline">
+            Workspace
+          </span>
+          <ChevronRight
+            className="hidden size-3.5 text-muted-foreground/60 sm:block"
+            aria-hidden="true"
+          />
+          <span className="font-medium text-foreground">{title}</span>
+        </div>
       </div>
       <div className="flex items-center gap-2">
-        <Button
-          type="button"
-          variant="ghost"
-          size="icon"
-          className="text-muted-foreground"
-          aria-label="Notifications"
-        >
-          <Bell className="size-4" />
-        </Button>
+        <NotificationMenu />
         <div className="mx-1 h-5 w-px bg-border" aria-hidden="true" />
         <ProfileMenu />
       </div>

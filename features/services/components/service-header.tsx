@@ -1,9 +1,10 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useQueryClient } from "@tanstack/react-query";
-import { ArrowLeft, MoreVertical, Pencil } from "lucide-react";
+import { ArrowLeft, FlaskConical, MoreVertical, Pencil } from "lucide-react";
 
 import { EnvironmentBadge } from "@/features/services/components/environment-badge";
 import { Button } from "@/components/ui/button";
@@ -36,16 +37,27 @@ export function ServiceHeader({ service }: { service: ServiceDetail }) {
           <ArrowLeft className="size-4" />
           Back
         </Button>
-        <div className="flex items-center gap-3">
-          <h1 className="text-2xl font-semibold tracking-tight text-foreground">
+        <div className="flex flex-wrap items-center gap-3">
+          <h1 className="min-w-0 break-words text-[26px] font-semibold leading-tight tracking-tight text-foreground">
             {service.name}
           </h1>
           <EnvironmentBadge environment={service.environment} />
         </div>
-        <p className="text-muted-foreground">{service.description}</p>
+        <p className="max-w-2xl text-sm leading-relaxed text-muted-foreground">
+          {service.description}
+        </p>
       </div>
 
       <div className="flex flex-shrink-0 items-center gap-2">
+        <Button
+          render={<Link href={`/services/${service.id}/test`} />}
+          nativeButton={false}
+          variant="outline"
+          size="lg"
+        >
+          <FlaskConical className="size-4" />
+          Test webhook
+        </Button>
         <Button
           type="button"
           variant="outline"

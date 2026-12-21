@@ -2,7 +2,7 @@
 
 import { useSyncExternalStore } from "react";
 
-import { USER_KEY, getStoredUser } from "@/lib/auth/token";
+import { USER_KEY, SESSION_EVENT, getStoredUser } from "@/lib/auth/token";
 import type { AuthUser } from "@/lib/auth/types";
 
 let cachedRaw: string | null = null;
@@ -23,7 +23,11 @@ function getServerSnapshot(): AuthUser | null {
 
 function subscribe(callback: () => void): () => void {
   window.addEventListener("storage", callback);
-  return () => window.removeEventListener("storage", callback);
+  window.addEventListener(SESSION_EVENT, callback);
+  return () => {
+    window.removeEventListener("storage", callback);
+    window.removeEventListener(SESSION_EVENT, callback);
+  };
 }
 
 export function useStoredUser(): AuthUser | null {

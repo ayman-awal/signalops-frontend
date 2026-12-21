@@ -2,6 +2,7 @@ import type { AuthUser } from "@/lib/auth/types";
 
 const TOKEN_KEY = "signalops_token";
 export const USER_KEY = "signalops_user";
+export const SESSION_EVENT = "signalops:session-change";
 
 function isTokenExpired(token: string): boolean {
   const parts = token.split(".");
@@ -26,7 +27,6 @@ export function getToken(): string | null {
   }
   const token = window.localStorage.getItem(TOKEN_KEY);
   if (token && isTokenExpired(token)) {
-    clearSession();
     return null;
   }
   return token;
@@ -37,6 +37,7 @@ export function setToken(token: string): void {
     return;
   }
   window.localStorage.setItem(TOKEN_KEY, token);
+  window.dispatchEvent(new Event(SESSION_EVENT));
 }
 
 export function removeToken(): void {
@@ -44,6 +45,7 @@ export function removeToken(): void {
     return;
   }
   window.localStorage.removeItem(TOKEN_KEY);
+  window.dispatchEvent(new Event(SESSION_EVENT));
 }
 
 export function getStoredUser(): AuthUser | null {
@@ -66,6 +68,7 @@ export function setStoredUser(user: AuthUser): void {
     return;
   }
   window.localStorage.setItem(USER_KEY, JSON.stringify(user));
+  window.dispatchEvent(new Event(SESSION_EVENT));
 }
 
 export function removeStoredUser(): void {
@@ -73,6 +76,7 @@ export function removeStoredUser(): void {
     return;
   }
   window.localStorage.removeItem(USER_KEY);
+  window.dispatchEvent(new Event(SESSION_EVENT));
 }
 
 export function clearSession(): void {
