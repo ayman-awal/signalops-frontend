@@ -1,4 +1,4 @@
-import { formatEnumLabel } from "@/lib/format";
+import { EnvironmentBadge } from "@/features/services/components/environment-badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import type { ServiceDetail } from "@/features/services/types/service";
 
@@ -16,9 +16,7 @@ export function ServiceMetadata({ service }: { service: ServiceDetail }) {
             <span className="text-xs font-medium text-muted-foreground">
               Environment
             </span>
-            <span className="text-sm text-foreground">
-              {formatEnumLabel(service.environment)}
-            </span>
+            <EnvironmentBadge environment={service.environment} />
           </li>
           <li className="flex items-center justify-between">
             <span className="text-xs font-medium text-muted-foreground">
