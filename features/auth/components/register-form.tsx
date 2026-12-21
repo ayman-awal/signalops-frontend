@@ -59,7 +59,7 @@ export function RegisterForm() {
       <div className="space-y-2">
         <Label
           htmlFor="fullName"
-          className="text-xs font-medium text-muted-foreground"
+          className="text-xs font-medium text-foreground"
         >
           Full name
         </Label>
@@ -77,10 +77,7 @@ export function RegisterForm() {
       </div>
 
       <div className="space-y-2">
-        <Label
-          htmlFor="email"
-          className="text-xs font-medium text-muted-foreground"
-        >
+        <Label htmlFor="email" className="text-xs font-medium text-foreground">
           Email address
         </Label>
         <Input
@@ -100,7 +97,7 @@ export function RegisterForm() {
         <div className="space-y-2">
           <Label
             htmlFor="password"
-            className="text-xs font-medium text-muted-foreground"
+            className="text-xs font-medium text-foreground"
           >
             Password
           </Label>
@@ -122,7 +119,7 @@ export function RegisterForm() {
         <div className="space-y-2">
           <Label
             htmlFor="confirmPassword"
-            className="text-xs font-medium text-muted-foreground"
+            className="text-xs font-medium text-foreground"
           >
             Confirm password
           </Label>
@@ -155,7 +152,7 @@ export function RegisterForm() {
         <Button
           type="submit"
           disabled={registerMutation.isPending}
-          className="w-full"
+          className="h-10 w-full"
         >
           {registerMutation.isPending ? "Creating account…" : "Create account"}
         </Button>

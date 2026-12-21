@@ -18,7 +18,7 @@ function TableHeader({ className, ...props }: React.ComponentProps<"thead">) {
   return (
     <thead
       data-slot="table-header"
-      className={cn("border-b border-border bg-muted/30", className)}
+      className={cn("border-b border-border bg-muted/50", className)}
       {...props}
     />
   );
@@ -71,7 +71,7 @@ function TableCell({ className, ...props }: React.ComponentProps<"td">) {
   return (
     <td
       data-slot="table-cell"
-      className={cn("px-4 py-2.5 align-middle", className)}
+      className={cn("px-4 py-3.5 align-middle", className)}
       {...props}
     />
   );

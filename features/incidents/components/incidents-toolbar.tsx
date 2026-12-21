@@ -36,7 +36,7 @@ interface IncidentsToolbarProps {
   sources: string[];
 }
 
-const triggerClassName = "w-[150px] data-[size=default]:h-9";
+const triggerClassName = "w-full min-w-0 data-[size=default]:h-9 sm:w-[150px]";
 
 export function IncidentsToolbar({
   search,
@@ -68,7 +68,7 @@ export function IncidentsToolbar({
         />
       </div>
 
-      <div className="flex flex-wrap items-center gap-2">
+      <div className="grid grid-cols-2 items-center gap-2 sm:flex sm:flex-wrap">
         <label className="sr-only" htmlFor="status-filter">
           Filter by status
         </label>

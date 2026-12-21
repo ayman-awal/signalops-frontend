@@ -18,7 +18,9 @@ export function Brand({
         className,
       )}
     >
-      <Activity className="size-5" aria-hidden="true" strokeWidth={2} />
+      <span className="flex size-8 items-center justify-center rounded-lg border border-primary/15 bg-primary/5 text-primary">
+        <Activity className="size-[18px]" aria-hidden="true" strokeWidth={2} />
+      </span>
       <span className="text-[17px] font-semibold tracking-tight">
         SignalOps
       </span>

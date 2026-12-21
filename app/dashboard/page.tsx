@@ -1,28 +1,26 @@
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
+import { PageHeader } from "@/components/page-header";
 
 import { DashboardOverview } from "@/features/dashboard/components/dashboard-overview";
 
 export default function DashboardPage() {
   return (
     <div className="mx-auto max-w-[1440px] space-y-6">
-      <div className="flex flex-wrap items-start justify-between gap-4">
-        <div>
-          <h1 className="text-2xl font-semibold tracking-tight text-foreground">
-            Dashboard
-          </h1>
-          <p className="mt-1 text-sm text-muted-foreground">
-            Current operational overview across monitored services.
-          </p>
-        </div>
-        <Button
-          render={<Link href="/incidents" />}
-          nativeButton={false}
-          variant="outline"
-        >
-          View all incidents
-        </Button>
-      </div>
+      <PageHeader
+        title="Dashboard"
+        description="Current operational overview across monitored services."
+        action={
+          <Button
+            render={<Link href="/incidents" />}
+            nativeButton={false}
+            variant="outline"
+            size="lg"
+          >
+            View all incidents
+          </Button>
+        }
+      />
 
       <DashboardOverview />
     </div>

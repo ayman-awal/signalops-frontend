@@ -20,7 +20,10 @@ export function Sidebar() {
       <div className="flex h-16 shrink-0 items-center px-5">
         <Brand />
       </div>
-      <nav aria-label="Main navigation" className="space-y-1 px-3 py-4">
+      <nav aria-label="Main navigation" className="space-y-1 px-3 py-6">
+        <p className="mb-3 px-3 text-[11px] font-medium text-muted-foreground">
+          Workspace
+        </p>
         {navItems.map((item) => {
           const isActive = pathname.startsWith(item.href);
           return (
@@ -29,7 +32,7 @@ export function Sidebar() {
               href={item.href}
               aria-current={isActive ? "page" : undefined}
               className={cn(
-                "flex h-9 items-center gap-3 rounded-lg px-3 text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-sidebar-ring",
+                "flex h-10 items-center gap-3 rounded-lg px-3 text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-sidebar-ring",
                 isActive
                   ? "bg-sidebar-accent font-medium text-sidebar-accent-foreground"
                   : "text-muted-foreground hover:bg-sidebar-accent/60 hover:text-foreground",
@@ -42,18 +45,26 @@ export function Sidebar() {
         })}
       </nav>
       {user && (
-        <div className="mt-auto flex items-center gap-3 border-t border-sidebar-border px-5 py-4">
+        <div className="mx-3 mb-3 mt-auto flex items-center gap-3 rounded-lg border border-sidebar-border bg-muted/30 px-3 py-3">
           <Avatar>
-            <AvatarFallback className="text-xs font-medium text-foreground">
+            <AvatarFallback className="bg-primary/10 text-xs font-medium text-primary">
               {getInitials(user.name)}
             </AvatarFallback>
           </Avatar>
-          <p
-            className="min-w-0 truncate text-sm font-medium text-sidebar-foreground"
-            title={displayName}
-          >
-            {displayName}
-          </p>
+          <div className="min-w-0">
+            <p
+              className="truncate text-sm font-medium text-sidebar-foreground"
+              title={displayName}
+            >
+              {displayName}
+            </p>
+            <p
+              className="mt-0.5 truncate text-xs text-muted-foreground"
+              title={user.email}
+            >
+              {user.email}
+            </p>
+          </div>
         </div>
       )}
     </aside>

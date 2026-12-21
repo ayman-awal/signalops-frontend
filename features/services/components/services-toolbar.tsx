@@ -34,8 +34,8 @@ export function ServicesToolbar({
   onSortChange,
 }: ServicesToolbarProps) {
   return (
-    <div className="flex flex-col items-center justify-between gap-4 border-b border-border bg-card p-4 sm:flex-row">
-      <div className="relative w-full sm:w-96">
+    <div className="flex flex-col items-stretch justify-between gap-3 border-b border-border bg-card p-4 lg:flex-row lg:items-center">
+      <div className="relative w-full lg:max-w-sm">
         <Search className="pointer-events-none absolute left-3 top-1/2 size-[18px] -translate-y-1/2 text-muted-foreground" />
         <Input
           type="text"
@@ -47,7 +47,7 @@ export function ServicesToolbar({
         />
       </div>
 
-      <div className="flex w-full items-center gap-2 sm:w-auto">
+      <div className="flex w-full items-center gap-2 lg:w-auto">
         <label htmlFor="environment-filter" className="sr-only">
           Filter by environment
         </label>
@@ -59,7 +59,7 @@ export function ServicesToolbar({
         >
           <SelectTrigger
             id="environment-filter"
-            className="w-full data-[size=default]:h-9 sm:w-48"
+            className="min-w-0 flex-1 data-[size=default]:h-9 lg:w-44 lg:flex-none"
           >
             <SelectValue>
               {environment === "ALL"
@@ -83,7 +83,7 @@ export function ServicesToolbar({
         >
           <SelectTrigger
             id="created-sort"
-            className="w-full data-[size=default]:h-9 sm:w-48"
+            className="min-w-0 flex-1 data-[size=default]:h-9 lg:w-36 lg:flex-none"
           >
             <SelectValue>
               {sort === "NEWEST" ? "Newest first" : "Oldest first"}

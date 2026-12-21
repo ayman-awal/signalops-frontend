@@ -151,12 +151,12 @@ function ServiceRow({ service }: { service: Service }) {
       >
         <TableCell>
           <div className="flex items-center gap-3">
-            <div className="flex size-8 items-center justify-center rounded bg-muted text-muted-foreground">
-              <Server className="size-[18px]" />
+            <div className="flex size-9 shrink-0 items-center justify-center rounded-lg border border-border bg-muted/40 text-muted-foreground">
+              <Server className="size-4" />
             </div>
             <Link
               href={`/services/${service.id}`}
-              className="font-semibold text-foreground hover:text-primary hover:underline"
+              className="font-medium text-foreground hover:text-primary hover:underline"
             >
               {service.name}
             </Link>

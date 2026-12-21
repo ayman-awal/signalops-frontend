@@ -45,7 +45,7 @@ export function LoginForm() {
   };
 
   return (
-    <form className="space-y-6" onSubmit={handleSubmit(onSubmit)} noValidate>
+    <form className="space-y-5" onSubmit={handleSubmit(onSubmit)} noValidate>
       <div className="space-y-2">
         <Label htmlFor="email" className="text-xs font-medium text-foreground">
           Email address
@@ -117,7 +117,7 @@ export function LoginForm() {
       <Button
         type="submit"
         disabled={loginMutation.isPending}
-        className="h-9 w-full"
+        className="h-10 w-full"
       >
         {loginMutation.isPending ? "Signing in…" : "Sign in"}
       </Button>

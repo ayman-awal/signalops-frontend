@@ -58,14 +58,14 @@ export function IncidentDetailView({ id }: { id: string }) {
         status={incident.status}
       />
 
-      <div className="grid grid-cols-1 gap-6 md:grid-cols-12">
-        <div className="flex min-w-0 flex-col gap-6 md:col-span-8">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+        <div className="flex min-w-0 flex-col gap-6 lg:col-span-8">
           <IncidentOverview incident={incident} />
           <IncidentTimeline events={incident.timelineEvents} />
           <IncidentComments incidentId={incident.id} />
         </div>
 
-        <div className="flex min-w-0 flex-col gap-6 md:col-span-4">
+        <div className="flex min-w-0 flex-col gap-6 lg:col-span-4">
           <IncidentDetailsCard incident={incident} />
           <IncidentLifecycle incident={incident} />
         </div>

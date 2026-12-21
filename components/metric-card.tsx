@@ -24,17 +24,21 @@ export function MetricCard({
   valueClassName?: string;
 }) {
   return (
-    <Card className="gap-3">
+    <Card className="gap-4 [--card-spacing:--spacing(5)]">
       <CardHeader>
-        <CardDescription className="font-medium">{label}</CardDescription>
+        <CardDescription className="text-xs font-medium">
+          {label}
+        </CardDescription>
         <CardAction>
-          <Icon className="size-4 text-muted-foreground" aria-hidden="true" />
+          <span className="flex size-8 items-center justify-center rounded-lg border border-border bg-muted/50">
+            <Icon className="size-4 text-muted-foreground" aria-hidden="true" />
+          </span>
         </CardAction>
       </CardHeader>
       <CardContent>
         <div
           className={cn(
-            "text-[28px] font-semibold leading-none tracking-tight text-foreground tabular-nums",
+            "text-[30px] font-semibold leading-none tracking-tight text-foreground tabular-nums",
             valueClassName,
           )}
         >
