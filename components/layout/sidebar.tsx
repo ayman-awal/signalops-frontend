@@ -5,10 +5,15 @@ import { usePathname } from "next/navigation";
 
 import { Brand } from "@/components/layout/brand";
 import { navItems } from "@/components/layout/navigation";
+import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+import { formatDisplayName, getInitials } from "@/lib/auth/format-user";
+import { useStoredUser } from "@/lib/auth/use-stored-user";
 import { cn } from "@/lib/utils";
 
 export function Sidebar() {
   const pathname = usePathname();
+  const user = useStoredUser();
+  const displayName = user ? formatDisplayName(user.name) : "";
 
   return (
     <aside className="fixed inset-y-0 left-0 hidden w-60 flex-col border-r border-sidebar-border bg-sidebar md:flex">
@@ -36,6 +41,21 @@ export function Sidebar() {
           );
         })}
       </nav>
+      {user && (
+        <div className="mt-auto flex items-center gap-3 border-t border-sidebar-border px-5 py-4">
+          <Avatar>
+            <AvatarFallback className="text-xs font-medium text-foreground">
+              {getInitials(user.name)}
+            </AvatarFallback>
+          </Avatar>
+          <p
+            className="min-w-0 truncate text-sm font-medium text-sidebar-foreground"
+            title={displayName}
+          >
+            {displayName}
+          </p>
+        </div>
+      )}
     </aside>
   );
 }
