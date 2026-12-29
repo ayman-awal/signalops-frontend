@@ -48,7 +48,7 @@ export function ServiceHeader({ service }: { service: ServiceDetail }) {
         </p>
       </div>
 
-      <div className="flex flex-shrink-0 items-center gap-2">
+      <div className="flex flex-wrap items-center gap-2">
         <Button
           render={<Link href={`/services/${service.id}/test`} />}
           nativeButton={false}

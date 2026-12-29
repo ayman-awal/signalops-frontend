@@ -16,7 +16,7 @@ export function Sidebar() {
   const displayName = user ? formatDisplayName(user.name) : "";
 
   return (
-    <aside className="fixed inset-y-0 left-0 hidden w-60 flex-col border-r border-sidebar-border bg-sidebar md:flex">
+    <aside className="hidden w-60 shrink-0 flex-col overflow-y-auto border-r border-sidebar-border bg-sidebar lg:flex">
       <div className="flex h-16 shrink-0 items-center px-5">
         <Brand />
       </div>

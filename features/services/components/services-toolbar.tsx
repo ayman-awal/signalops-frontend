@@ -47,7 +47,7 @@ export function ServicesToolbar({
         />
       </div>
 
-      <div className="flex w-full items-center gap-2 lg:w-auto">
+      <div className="grid w-full gap-2 sm:flex sm:items-center lg:w-auto">
         <label htmlFor="environment-filter" className="sr-only">
           Filter by environment
         </label>
@@ -59,7 +59,7 @@ export function ServicesToolbar({
         >
           <SelectTrigger
             id="environment-filter"
-            className="min-w-0 flex-1 data-[size=default]:h-9 lg:w-44 lg:flex-none"
+            className="min-w-0 w-full sm:flex-1 data-[size=default]:h-9 lg:w-44 lg:flex-none"
           >
             <SelectValue>
               {environment === "ALL"
@@ -83,7 +83,7 @@ export function ServicesToolbar({
         >
           <SelectTrigger
             id="created-sort"
-            className="min-w-0 flex-1 data-[size=default]:h-9 lg:w-36 lg:flex-none"
+            className="min-w-0 w-full sm:flex-1 data-[size=default]:h-9 lg:w-36 lg:flex-none"
           >
             <SelectValue>
               {sort === "NEWEST" ? "Newest first" : "Oldest first"}

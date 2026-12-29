@@ -28,7 +28,7 @@ const severitySkeletonWidths = [
 export function DashboardSkeleton() {
   return (
     <>
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4">
         {metricSkeletonWidths.map((widths, index) => (
           <Card key={index} className="p-4 gap-0">
             <Skeleton className={`mb-4 h-4 ${widths.label}`} />
@@ -37,7 +37,7 @@ export function DashboardSkeleton() {
         ))}
       </div>
 
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,3fr)_minmax(280px,1fr)]">
+      <div className="grid grid-cols-1 gap-6 xl:grid-cols-[minmax(0,3fr)_minmax(280px,1fr)]">
         <Card className="py-0 gap-0">
           <div className="flex items-center justify-between border-b border-border px-4 py-4">
             <h3 className="font-semibold text-foreground">Recent Incidents</h3>

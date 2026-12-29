@@ -20,7 +20,7 @@ export function AuthLayout({
   description: string;
 }) {
   return (
-    <main className="grid min-h-svh lg:grid-cols-[45fr_55fr]">
+    <main className="grid h-dvh grid-cols-1 auto-rows-[minmax(min-content,1fr)] overflow-y-auto lg:grid-cols-[45fr_55fr]">
       <div className="hidden flex-col justify-between gap-12 border-r border-border bg-card px-10 py-8 lg:flex xl:px-14">
         <Brand href="/login" />
         <div className="max-w-md py-8">

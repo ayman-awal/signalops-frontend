@@ -54,7 +54,7 @@ export function DashboardOverview() {
 
   return (
     <>
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4">
         <MetricCard
           label="Services Monitored"
           value={data.servicesMonitored}
@@ -82,7 +82,7 @@ export function DashboardOverview() {
         />
       </div>
 
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,3fr)_minmax(280px,1fr)]">
+      <div className="grid grid-cols-1 gap-6 xl:grid-cols-[minmax(0,3fr)_minmax(280px,1fr)]">
         <RecentIncidentsTable incidents={data.recentIncidents} />
         <div className="flex min-w-0 flex-col gap-6">
           <SeverityBreakdown counts={activeSeverityCounts} />

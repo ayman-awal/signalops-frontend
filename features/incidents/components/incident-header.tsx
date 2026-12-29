@@ -149,7 +149,7 @@ export function IncidentHeader({
               {displayId}
             </span>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <Badge className={cn("border-none", severityStyles[severity])}>
               {formatEnumLabel(severity)}
             </Badge>
@@ -161,7 +161,7 @@ export function IncidentHeader({
 
         {actions.length > 0 && (
           <div className="flex flex-col items-end gap-2">
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               {actions.map((key, index) => {
                 const action = lifecycleActions[key];
                 const mutation = actionMutations[key];
