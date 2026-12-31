@@ -36,7 +36,7 @@ function FieldBox({
   return (
     <div
       className={cn(
-        "flex h-9 flex-1 items-center justify-between gap-2 rounded-lg border border-input bg-transparent px-3",
+        "flex h-9 min-w-0 flex-1 items-center justify-between gap-2 rounded-lg border border-input bg-transparent px-3",
         className,
       )}
     >
@@ -101,9 +101,9 @@ export function ServiceCreatedModal({
         </DialogDescription>
       </div>
 
-      <div className="space-y-6 px-6 pb-6">
-        <div className="flex items-center justify-between rounded-lg bg-muted/30 p-3">
-          <div className="flex flex-col gap-0.5">
+      <div className="min-w-0 space-y-6 px-6 pb-6">
+        <div className="flex items-center justify-between gap-3 rounded-lg bg-muted/30 p-3">
+          <div className="flex min-w-0 flex-col gap-0.5 [overflow-wrap:anywhere]">
             <span className="text-xs font-medium text-muted-foreground">
               Service name
             </span>
@@ -111,7 +111,7 @@ export function ServiceCreatedModal({
               {serviceName}
             </span>
           </div>
-          <div className="flex flex-col items-end gap-0.5">
+          <div className="flex shrink-0 flex-col items-end gap-0.5">
             <span className="text-xs font-medium text-muted-foreground">
               Environment
             </span>

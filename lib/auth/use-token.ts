@@ -4,8 +4,8 @@ import { useSyncExternalStore } from "react";
 
 import { getToken, SESSION_EVENT } from "@/lib/auth/token";
 
-function getServerSnapshot(): string | null {
-  return null;
+function getServerSnapshot(): undefined {
+  return undefined;
 }
 
 function subscribe(callback: () => void): () => void {
@@ -17,6 +17,11 @@ function subscribe(callback: () => void): () => void {
   };
 }
 
-export function useToken(): string | null {
+// Undefined until the browser can distinguish a guest from a signed-in user.
+export function useSessionToken(): string | null | undefined {
   return useSyncExternalStore(subscribe, getToken, getServerSnapshot);
+}
+
+export function useToken(): string | null {
+  return useSessionToken() ?? null;
 }

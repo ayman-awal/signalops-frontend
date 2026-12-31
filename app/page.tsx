@@ -1,3 +1,4 @@
+import { GuestGuard } from "@/components/auth/auth-guard";
 import { IncidentPreview } from "./incident-preview";
 import { LandingMotion } from "./landing-motion";
 import styles from "./page.module.css";
@@ -54,6 +55,14 @@ function SignalWave() {
 }
 
 export default function Home() {
+  return (
+    <GuestGuard>
+      <LandingPage />
+    </GuestGuard>
+  );
+}
+
+function LandingPage() {
   return (
     <LandingMotion>
       <header className="border-b">

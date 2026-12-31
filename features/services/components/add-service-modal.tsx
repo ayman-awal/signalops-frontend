@@ -198,7 +198,7 @@ export function AddServiceModal() {
                   name="environment"
                   render={({ field }) => (
                     <Select
-                      value={field.value || undefined}
+                      value={field.value || null}
                       onValueChange={field.onChange}
                       disabled={createServiceMutation.isPending}
                     >

@@ -4,7 +4,7 @@ import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 
 import { getToken } from "@/lib/auth/token";
-import { useToken } from "@/lib/auth/use-token";
+import { useSessionToken, useToken } from "@/lib/auth/use-token";
 
 export function AuthGuard({ children }: { children: React.ReactNode }) {
   const router = useRouter();
@@ -21,4 +21,15 @@ export function AuthGuard({ children }: { children: React.ReactNode }) {
   }
 
   return <>{children}</>;
+}
+
+export function GuestGuard({ children }: { children: React.ReactNode }) {
+  const router = useRouter();
+  const token = useSessionToken();
+
+  useEffect(() => {
+    if (token) router.replace("/dashboard");
+  }, [token, router]);
+
+  return token === undefined || token ? null : children;
 }
