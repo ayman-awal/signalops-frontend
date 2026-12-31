@@ -1,0 +1,140 @@
+.track {
+  position: absolute;
+  top: 2.5rem;
+  left: 1.25rem;
+  width: var(--stage-gap);
+  height: 6px;
+  transform-origin: top left;
+  transform: rotate(90deg) translateY(-50%);
+  overflow: hidden;
+  stroke: #91b2ff;
+}
+
+@media (min-width: 40rem) {
+  .track {
+    top: 1.25rem;
+    left: calc(50% + 1.25rem);
+    width: calc(100% - 2.5rem);
+    height: 8px;
+    transform: translateY(-50%);
+  }
+}
+
+.signal {
+  display: none;
+}
+
+.step[data-state="pending"] .track {
+  stroke: #e2e8f0;
+}
+
+.step[data-state="pending"] .icon {
+  filter: grayscale(1);
+  opacity: 0.75;
+}
+.step[data-state="pending"] span:nth-last-child(2) {
+  color: #64748b;
+}
+.step[data-state="pending"] time {
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .step time {
+    transition: opacity 0.35s;
+  }
+  .badge,
+  .step[data-state="active"] .icon {
+    animation: pop 0.45s ease-out;
+  }
+  .step[data-state="active"] .track > :first-child {
+    visibility: hidden;
+  }
+  .step[data-state="active"] .signal {
+    display: block;
+    animation: travel 900ms linear var(--delay) both;
+  }
+  .step[data-state="active"] .icon::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: 2px solid;
+    border-radius: 50%;
+    animation: pulse 0.65s ease-out both;
+  }
+  .step:first-child[data-state="active"] .icon::after {
+    animation-iteration-count: 2;
+  }
+  .step:nth-child(3)[data-state="active"] .icon svg {
+    animation: scan 1.3s ease-in-out;
+  }
+  .step:is(:nth-child(2), :last-child)[data-state="active"] .icon svg path {
+    stroke-dasharray: 28;
+    animation: draw 0.55s ease-out both;
+  }
+}
+@keyframes pop {
+  from {
+    transform: scale(0.8);
+    opacity: 0.4;
+  }
+  65% {
+    transform: scale(1.08);
+  }
+}
+@keyframes travel {
+  from {
+    transform: translateX(0);
+    stroke: #e2e8f0;
+  }
+  15%,
+  85% {
+    stroke: #94b1ed;
+  }
+  to {
+    transform: translateX(154%);
+    stroke: #91b2ff;
+  }
+}
+@keyframes pulse {
+  from {
+    opacity: 0.6;
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.6);
+  }
+}
+@keyframes scan {
+  30% {
+    transform: translate(-4px, 2px) rotate(-12deg);
+  }
+  70% {
+    transform: translate(4px, -2px) rotate(12deg);
+  }
+}
+@keyframes draw {
+  from {
+    stroke-dashoffset: 28;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  figure[data-reset] .badge,
+  figure[data-reset] .step {
+    animation: fade-out 500ms ease-in forwards;
+  }
+
+  figure[data-paused] :is(.badge, .step, .step *),
+  figure[data-paused] .step .icon::after {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes fade-out {
+  to {
+    opacity: 0;
+  }
+}

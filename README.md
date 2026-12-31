@@ -59,7 +59,7 @@ Start the application:
 npm run dev
 ```
 
-Open **http://localhost:3000**. The root URL redirects to `/login`. Create an account at `/register` or sign in with an existing backend account. Signup submits the `ENGINEER` role; service visibility and permissions are enforced by the backend.
+Open **http://localhost:3000**. The public landing page links to `/login` and `/register`. Create an account at `/register` or sign in with an existing backend account. Signup submits the `ENGINEER` role; service visibility and permissions are enforced by the backend.
 
 ## Configuration
 
@@ -83,7 +83,7 @@ Restart development after changing environment variables. `NEXT_PUBLIC_*` values
 
 | Route                                 | Purpose                                            |
 | ------------------------------------- | -------------------------------------------------- |
-| `/`                                   | Redirect to login                                  |
+| `/`                                   | Public landing page                                |
 | `/login`                              | Sign in                                            |
 | `/register`                           | Create an engineer account                         |
 | `/dashboard`                          | Operational overview                               |
