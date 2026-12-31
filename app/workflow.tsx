@@ -1,5 +1,6 @@
 "use client";
 
+import styles from "./workflow.module.css";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import {
@@ -221,7 +222,11 @@ export function Workflow() {
                     className={`absolute top-16 left-[21px] hidden h-full w-px transition-colors lg:block ${index < active ? "bg-blue-300" : "bg-slate-200"}`}
                   />
                 )}
-                <div data-step-copy className="relative flex items-start gap-4">
+                <div
+                  data-step-copy
+                  data-reveal="workflow"
+                  className={`${styles.copy} relative flex items-start gap-4`}
+                >
                   <span
                     className={`grid size-11 shrink-0 place-items-center rounded-xl border outline-8 outline-white transition-colors duration-300 ${index === active ? "border-blue-100 bg-blue-50 text-primary lg:border-primary lg:bg-primary lg:text-white" : "border-blue-100 bg-blue-50 text-primary lg:border-slate-200 lg:bg-white lg:text-slate-500"}`}
                   >
@@ -240,7 +245,10 @@ export function Workflow() {
                     </p>
                   </div>
                 </div>
-                <div data-reveal="copy" className="mt-6 lg:hidden">
+                <div
+                  data-reveal="workflow"
+                  className={`${styles.screen} mt-6 lg:hidden`}
+                >
                   <Screenshot step={step} />
                 </div>
               </li>
