@@ -146,16 +146,33 @@ export function Workflow() {
     const element = list.current;
     const container = element?.closest("main")?.parentElement;
     if (!element || !container) return;
-    const items = Array.from(element.querySelectorAll("[data-step-copy]"));
+    const items = Array.from(
+      element.querySelectorAll<HTMLElement>("[data-step-copy]"),
+    );
     function update() {
       if (!container || !element || window.innerWidth < 1024) return;
       const bounds = element.getBoundingClientRect();
       const viewport = container.getBoundingClientRect();
       if (bounds.bottom < viewport.top || bounds.top > viewport.bottom) return;
-      const index = items.findIndex(
-        (item) => item.getBoundingClientRect().bottom > viewport.top,
-      );
-      setActive(index < 0 ? items.length - 1 : index);
+      const center = viewport.top + viewport.height / 2;
+      // Move the whole timeline together so the gaps and connecting line stay intact.
+      // Each step absorbs a short stretch of scrolling once it reaches the center.
+      const hold =
+        parseFloat(getComputedStyle(element).paddingBottom) / items.length;
+      let offset = 0;
+      const centers = items.map((item) => {
+        const parent = item.offsetParent as HTMLElement;
+        const y =
+          bounds.top +
+          parent.offsetTop +
+          item.offsetTop +
+          item.offsetHeight / 2;
+        offset += Math.min(hold, Math.max(0, center - y - offset));
+        return y;
+      });
+      element.style.setProperty("--timeline-offset", `${offset}px`);
+      const distances = centers.map((y) => Math.abs(y + offset - center));
+      setActive(distances.indexOf(Math.min(...distances)));
     }
     update();
     container.addEventListener("scroll", update, { passive: true });
@@ -184,14 +201,19 @@ export function Workflow() {
       <div className="mx-auto mt-12 grid max-w-2xl gap-12 lg:max-w-none lg:grid-cols-[2fr_3fr]">
         <ol
           ref={list}
-          className="space-y-14 lg:space-y-0 lg:pt-[clamp(0rem,45dvh-13rem,17rem)]"
+          style={
+            {
+              "--timeline-space": `${steps.length * 18}dvh`,
+            } as React.CSSProperties
+          }
+          className="relative space-y-14 lg:space-y-0 lg:pt-[max(0rem,37dvh-7rem)] lg:pb-(--timeline-space)"
         >
           {steps.map((step, index) => {
             const Icon = step.icon;
             return (
               <li
                 key={step.image}
-                className="relative lg:min-h-[max(18rem,42dvh)] lg:pt-12 lg:pb-10 lg:last:min-h-[max(18rem,74dvh)]"
+                className="relative lg:min-h-[max(18rem,42dvh)] lg:translate-y-(--timeline-offset) lg:pt-12 lg:pb-10 lg:last:min-h-[max(18rem,74dvh)]"
               >
                 {index < steps.length - 1 && (
                   <span
@@ -218,7 +240,7 @@ export function Workflow() {
                     </p>
                   </div>
                 </div>
-                <div className="mt-6 lg:hidden">
+                <div data-reveal="copy" className="mt-6 lg:hidden">
                   <Screenshot step={step} />
                 </div>
               </li>
